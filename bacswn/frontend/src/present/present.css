@@ -214,6 +214,11 @@
 .lv-tabs button svg { width: 22px; height: 22px; }
 .lv-tabs button.on { border-color: #38bdf8; color: #38bdf8; background: rgba(56,189,248,.12); }
 .lv-tabs .badge { position: absolute; top: 6px; right: 10px; width: 9px; height: 9px; border-radius: 50%; background: #f87171; animation: pd-pulse 1.2s infinite; }
+.lv-dl { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 12px; padding: 12px 14px; border-radius: 12px;
+  border: 1px solid #38bdf8; background: rgba(56,189,248,.12); color: #38bdf8; font-size: 15px; font-weight: 700; text-decoration: none; }
+.lv .lv-dl { color: #38bdf8; }
+.lv-dl svg { width: 20px; height: 20px; flex: none; }
+.lv-dl:focus-visible { outline: 3px solid #f1f5f9; outline-offset: 2px; }
 .lv-foot { margin-top: 28px; color: #94a3b8; font-size: 12px; line-height: 1.5; }
 .cx h2 { font-size: 20px; margin: 8px 0 12px; }
 .cx-dim { color: #94a3b8; font-size: 14px; line-height: 1.5; margin: 8px 0; }

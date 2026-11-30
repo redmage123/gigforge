@@ -19,6 +19,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import deck from './paris-deck.json'
 import qrUrl from './qr-live.svg'
+import photoUrl from './michael-strachan.jpg'
 import { BAHAMAS_PATH } from './bahamas-outline'
 import {
   ArrowLeft, ArrowRight, Ban, Download, ExternalLink, Hourglass, CloudLightning, CopyX, Database, FileCheck2, FileSignature, FileX, Globe, Landmark, Lightbulb,
@@ -247,7 +248,7 @@ function IntroSlide({ slide, step }) {
       <IslandsBackdrop />
       <h2 className="pd-h">{slide.headline}</h2>
       <div className="pd-presenter">
-        <div className="avatar"><UserRound aria-hidden="true" strokeWidth={1.75}><title>Presenter</title></UserRound></div>
+        <img className="photo" src={photoUrl} alt={`Photo of ${p.name}`} width="320" height="320" />
         <div>
           <div className="name">{p.name}</div>
           <div className="role">{p.role}, {p.org}</div>

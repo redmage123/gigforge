@@ -238,11 +238,12 @@ def intro_slide(s):
     p = DECK["presenter"]
     els = [islands(), headline(s["headline"]),
            El("group", label=f"{p['name']}, {p['role']}, {p['org']}", anim=Anim("fade", 400, 800), children=[
-               El("ellipse", 140, 380, 170, 170, fill=col("card"), stroke=col("gold"), sw=5),
-               icon("UserRound", 225, 465, 96, "gold", 1.75),
-               text(350, 370, 700, 74, p["name"], 64, bold=True, align="l"),
-               text(350, 444, 700, 54, f"{p['role']}, {p['org']}", 44, "gold", True, "l"),
-               text(350, 500, 640, 76, _wrap(p["tagline"], 28, 600), 28, "dim", align="l")])]
+               # the speaker's photo top left (a round cut-out), with a gold ring as on the web; name and role under it
+               El("image", 140, 280, 320, 320, name=str(ASSETS / "michael-strachan.png"), label=f"Photo of {p['name']}"),
+               El("ellipse", 143, 283, 314, 314, stroke=col("gold"), sw=6),
+               text(140, 636, 900, 74, p["name"], 64, bold=True, align="l"),
+               text(140, 710, 900, 54, f"{p['role']}, {p['org']}", 44, "gold", True, "l"),
+               text(140, 770, 640, 76, _wrap(p["tagline"], 28, 600), 28, "dim", align="l")])]
     els.append(text(140, 990, 1000, 34, DECK["event"], 26, "dim", align="l", anim=Anim("fade", 600, 800)))
     return els + column(DECK["agenda"], schedule(s), 1240, 320, 920, 44, "agenda", 440, lbl=32)
 

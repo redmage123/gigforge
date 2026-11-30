@@ -427,6 +427,10 @@
 .pd-title-about { top: 310px; }
 .pd-presenter { left: 140px; top: 360px; transform: none; white-space: normal; width: 900px; }
 .pd-presenter .tag { max-width: 640px; }
+/* Opening slide: the speaker's photo top left, name and role under it. */
+.pd-presenter { top: 280px; flex-direction: column; align-items: flex-start; gap: 36px; }
+.pd-presenter .photo { display: block; width: 320px; height: 320px; flex: none; box-sizing: border-box; border-radius: 50%;
+  border: 6px solid var(--pd-gold); object-fit: cover; background: var(--pd-card); }
 .pd-recap-col { position: absolute; top: 270px; width: 520px; display: flex; flex-direction: column; align-items: center; text-align: center; animation: pd-rise .5s both; }
 .pd-recap-col .topic { height: 80px; font-size: 30px; line-height: 38px; font-weight: 800; color: var(--pd-gold); margin-bottom: 24px; }
 .pd-recap-col .lbl { margin-top: 14px; font-size: 38px; line-height: 44px; font-weight: 800; }

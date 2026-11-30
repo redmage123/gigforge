@@ -1,5 +1,5 @@
 """Synthesize every narration line with Kokoro (local neural voice); write lines.json and extra.json."""
-import json, sys
+import json, re, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro import KPipeline
@@ -19,8 +19,8 @@ def trim(a, pad=0.06):
 def synth(line, name=None):
     global n
     text, say = (line, line) if isinstance(line, str) else (line["text"], line.get("say", line["text"]))
-    for a, b in sc["say"].items():
-        say = say.replace(a, b)
+    for a, b in sc["say"].items():      # whole words only ("Bahama" must not match inside "Bahamas")
+        say = re.sub(rf"\b{re.escape(a)}\b", b, say)
     f = out / (name or f"{n:03d}.wav"); n += 0 if name else 1
     audio = trim(np.concatenate([r.audio.numpy() for r in pipe(say, voice=sc["voice"], speed=1.0)]))
     sf.write(str(f), audio, RATE, subtype="PCM_16")

@@ -17,26 +17,58 @@ tl = json.loads((V / "timeline.json").read_text())
 LETTER = S / "oldclips" / "ppt" / "media" / "media5.mp4"     # screencast: a letter of authorisation read by AI
 CL = 27.5                                                    # seconds of it used
 
-# 0. splice the letter screencast into demo 1: after the slide's first line, in place of the two lines
-#    that only described it; everything from the tour onwards moves later by .
+# 0. the edit, in the capture's own time (seconds after the Start click):
+#    - the opening line that announced an AI voice is dropped (if the capture was paced with it): the rest
+#      of slide 1's narration moves earlier, and the same length of still slide is cut before slide 2;
+#    - the letter screencast goes into demo 1 after the slide's first line, in place of the two lines that
+#      only described it; the capture resumes where the guided tour opens.
+def wav_len(f):
+    with wave.open(f) as w:
+        return round(w.getnframes() / w.getframerate(), 3)
+
+
 extra = json.loads((S / "tts" / "extra.json").read_text())
+meta = json.loads((S / "tts" / "lines.json").read_text())                # the narration as synthesized now, in recording order
+flat = [l for m in meta.values() for l in m["lines"] + [x for st in m.get("story", []) for x in st] + m.get("replay", [])]
+assert len(flat) == len(tl["lines"]), (len(flat), len(tl["lines"]))
+src = [{"t": t["t"], "text": l["text"], "file": l["file"], "dur": wav_len(l["file"])} for t, l in zip(tl["lines"], flat)]
 ev = {e["event"].split(":")[0]: e["t"] for e in tl["events"]}
+T2 = next(e["t"] for e in tl["events"] if e["event"].startswith("slide 2 of"))
 d1 = next(e["t"] for e in tl["events"] if e["event"].startswith("slide 5 of"))
-first = next(k for k, l in enumerate(tl["lines"]) if l["t"] > d1)
-A = round(tl["lines"][first + 1]["t"] - 0.1, 3); Bt = ev["tour opened"]; shift = A + CL - Bt
-lines = tl["lines"][:first + 1]
-lines += [{"t": round(A + x["at"], 3), "dur": x["dur"], "text": x["text"], "file": x["file"]} for x in extra if x["where"] == "letter"]
-lines += [{"t": round(A + CL + x["at"], 3), "dur": x["dur"], "text": x["text"], "file": x["file"]} for x in extra if x["where"] == "tour"]
-lines += [{**l, "t": round(l["t"] + shift, 3)} for l in tl["lines"][first + 3:]]
-assert all(b["t"] >= a["t"] + a["dur"] for a, b in zip(lines, lines[1:])), "narration lines overlap"
-events = [{**e, "t": round(e["t"] + (shift if e["t"] >= Bt else 0), 3)} for e in tl["events"]]
-raw_length = tl["length"]; length = round(raw_length + shift, 3)
+first = next(k for k, l in enumerate(src) if l["t"] > d1)
+A = round(src[first + 1]["t"] - 0.1, 3); Bt = ev["tour opened"]; raw_length = tl["length"]
+R = tl.get("dropped_opening", 0)       # seconds the capture held slide 1 for an opening line since removed
+pieces = [("raw", 0, T2 - 0.3 - R), ("raw", T2 - 0.3, A), ("clip", 0, CL), ("raw", Bt, raw_length)]
+if not R:
+    pieces = [("raw", 0, A)] + pieces[2:]
+
+
+def out_t(t):
+    """Capture time -> time in the finished video."""
+    o = 0
+    for kind, a, b in pieces:
+        if kind == "raw" and a <= t <= b:
+            return round(o + t - a, 3)
+        o += b - a
+    raise ValueError(f"{t} s of the capture is not in the video")
+
+
+clip_at = out_t(A)
+lines = [{**l, "t": round(l["t"] - R, 3)} for l in src[:first + 1] if l["t"] < T2]       # slide 1: earlier by R
+lines += [{**l, "t": out_t(l["t"])} for l in src[:first + 1] if l["t"] >= T2]
+lines += [{"t": round(clip_at + x["at"], 3), "dur": wav_len(x["file"]), "text": x["text"], "file": x["file"]} for x in extra if x["where"] == "letter"]
+lines += [{"t": round(clip_at + CL + x["at"], 3), "dur": wav_len(x["file"]), "text": x["text"], "file": x["file"]} for x in extra if x["where"] == "tour"]
+lines += [{**l, "t": out_t(l["t"])} for l in src[first + 3:]]
+for a, b in zip(lines, lines[1:]):
+    assert b["t"] >= a["t"] + a["dur"], f"narration overlaps: {a['text'][:40]!r} runs into {b['text'][:40]!r}"
+events = [{**e, "t": out_t(e["t"]) if e["t"] >= T2 else e["t"]} for e in tl["events"] if e["t"] < A or e["t"] >= Bt]
+length = round(sum(b - a for _k, a, b in pieces), 3)
 slides = [(e["t"], int(e["event"].split("slide ")[1].split(" of")[0]) - 1) for e in events if "slide " in e["event"]]
 for l in lines:
     l["slide"] = [i for t, i in slides if t <= l["t"]][-1]
 tl = {"length": length, "lines": lines, "events": events, "click_after_capture_start": tl["click_after_capture_start"]}
 (V / "final.json").write_text(json.dumps(tl, indent=1))
-print(f"letter screencast at {A:.1f} s for {CL} s; later parts move by {shift:+.1f} s; total {length:.1f} s")
+print(f"opening line dropped: {R} s; letter screencast at {clip_at:.1f} s for {CL} s; total {length:.1f} s")
 
 # 1. where the show starts in the capture: the frame on which the Start button disappears
 guess = tl["click_after_capture_start"]; w0 = max(0, guess - 2.0); X, Y, W, H = 1288, 502, 420, 76
@@ -93,16 +125,18 @@ print(len(cues), "caption cues")
 # 4. the video: capture from the cut, narration (loudness-normalised), captions as a subtitle track
 mp4 = OUT / f"{NAME}_video.mp4"
 AF = "loudnorm=I=-16:TP=-1.5:LRA=11,aresample=48000"
-FC = (f"[0:v]trim=start={cut:.3f}:end={cut + A:.3f},setpts=PTS-STARTPTS,fps=30,format=yuv420p[a];"
-      f"[3:v]trim=start=0:end={CL},setpts=PTS-STARTPTS,fps=30,scale=1920:1080,format=yuv420p[b];"
-      f"[0:v]trim=start={cut + Bt:.3f}:end={cut + raw_length:.3f},setpts=PTS-STARTPTS,fps=30,format=yuv420p[c];"
-      f"[a][b][c]concat=n=3:v=1:a=0,fade=t=in:st=0:d=0.4,fade=t=out:st={length - 0.8:.3f}:d=0.8[v]")
+parts = []
+for k, (kind, a, b) in enumerate(pieces):
+    parts.append(f"[0:v]trim=start={cut + a:.3f}:end={cut + b:.3f},setpts=PTS-STARTPTS,fps=30,format=yuv420p[p{k}];" if kind == "raw" else
+                 f"[3:v]trim=start={a}:end={b},setpts=PTS-STARTPTS,fps=30,scale=1920:1080,format=yuv420p[p{k}];")
+FC = ("".join(parts) + "".join(f"[p{k}]" for k in range(len(pieces))) +
+      f"concat=n={len(pieces)}:v=1:a=0,fade=t=in:st=0:d=0.4,fade=t=out:st={length - 0.8:.3f}:d=0.8[v]")
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(V / "raw.mp4"), "-i", str(V / "narration.wav"), "-i", str(vtt), "-i", str(LETTER),
                 "-filter_complex", FC, "-map", "[v]", "-map", "1:a", "-map", "2:s", "-t", f"{length:.3f}", "-r", "30",
                 "-c:v", "libx264", "-preset", "slow", "-crf", "21", "-pix_fmt", "yuv420p", "-profile:v", "high",
                 "-af", AF, "-c:a", "aac", "-b:a", "128k", "-ac", "2",
                 "-c:s", "mov_text", "-metadata:s:s:0", "language=eng", "-metadata:s:a:0", "language=eng",
-                "-metadata", "title=From bottleneck to bankable", "-metadata", "comment=Narrated by an AI voice",
+                "-metadata", "title=From bottleneck to bankable",
                 "-movflags", "+faststart", str(mp4)], check=True)
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(V / "narration.wav"), "-t", f"{length:.3f}", "-af", AF, "-c:a", "libmp3lame", "-b:a", "128k",
                 "-metadata", "title=From bottleneck to bankable (narration)", str(OUT / f"{NAME}_audio.mp3")], check=True)

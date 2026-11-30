@@ -60,7 +60,7 @@ out.write_text(f"""<!doctype html>
     <track kind="captions" srclang="en" label="English" src="/media/{NAME}_video.vtt" default>
     Your browser can't play this video. <a href="/media/{NAME}_video.mp4">Download the video</a>.
   </video>
-  <p class="note" id="about">The talk in {mins} minutes, including the two demos. Narrated by an AI voice, not by the speaker. Captions are on; the full transcript is below.</p>
+  <p class="note" id="about">The talk in {mins} minutes, including the two demos. Captions are on; the full transcript is below.</p>
   <ul class="links">
     <li><a href="/present/paris">Open the slides and live demos</a></li>
     <li><a href="/media/{NAME}_video.mp4" download>Download the video (MP4)</a></li>

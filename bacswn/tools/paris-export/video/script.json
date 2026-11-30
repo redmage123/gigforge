@@ -1,15 +1,14 @@
 {
  "voice": "af_heart",
- "note": "Third-person narration of the Paris talk, read by an AI voice. Sentences are caption cues; 'say' overrides the spoken form where the voice mispronounces the written one.",
+ "note": "Third-person narration of the Paris talk. Sentences are caption cues; 'say' gives the spoken form where the voice reads the written one badly.",
  "segments": [
   {
    "id": "intro",
    "slide": 0,
    "lines": [
-    "This presentation is narrated by an AI voice.",
     {
-     "text": "It is the talk given by Michael Strachan, Chief Operating Officer of BACSWN, at the Global Carbon Markets Conference in Paris.",
-     "say": "It is the talk given by Michael Strawn, Chief Operating Officer of the Bahamas Aviation, Climate and Severe Weather Network, at the Global Carbon Markets Conference in Paris."
+     "text": "This is the talk given by Michael Strachan, Chief Operating Officer of BACSWN, at the Global Carbon Markets Conference in Paris.",
+     "say": "This is the talk given by Michael Strawn, Chief Operating Officer of the Bahamas Aviation, Climate and Severe Weather Network, at the Global Carbon Markets Conference in Paris."
     },
     {
      "text": "BACSWN, known as SkyWatch Bahamas, runs a weather, airspace and emergency network for The Bahamas.",
@@ -140,6 +139,9 @@
  "say": {
   "CORSIA": "Corsia",
   "Michael Strachan": "Michael Strawn",
-  "NOAA": "Noah"
+  "NOAA": "Noah",
+  "Bahamas": "[Bahamas](/bˌɑhˈɑməz/)",
+  "Bahamian": "[Bahamian](/bɑhˈAmijən/)",
+  "Bahama": "[Bahama](/bˌɑhˈɑmə/)"
  }
 }

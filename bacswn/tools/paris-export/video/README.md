@@ -16,4 +16,6 @@ environment with `kokoro`, `soundfile`, `playwright`, `numpy`, and the preview s
    over the recording and writes `W/video/out/`.
 4. `python page.py W frontend/public/watch.html`: the watch page with the transcript.
 
-The narration is in the third person and says it is an AI voice: it does not imitate the speaker.
+The narration is in the third person: it does not imitate the speaker. `script.json` holds spoken forms
+for words the voice reads badly ("Bahamas" with a clear "bah", "Strachan" as "Strawn", "CORSIA").
+`python verify.py W video.mp4` checks the result: speech against captions, and how "Bahamas" is said.

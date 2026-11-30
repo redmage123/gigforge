@@ -559,3 +559,12 @@
 .pd-logo.big.q { left: 140px; top: 70px; width: 400px; }
 .pd-logo.corner { right: 48px; bottom: 36px; width: 150px; }
 .pd-nav { right: 222px; }
+
+/* Opening screen: "Start the presentation" and, under it, "Watch the video". A click anywhere else also starts the show. */
+.pd-start-btn { border: 0; font-family: inherit; cursor: pointer; }
+.pd-start-btn:hover, .pd-start-btn:focus-visible { background: #7dd3fc; outline: 3px solid #fff; outline-offset: 3px; }
+.pd-start-video { display: inline-flex; align-items: center; gap: .5em; padding: .5em 1.2em .5em .95em; border-radius: 999px; border: 2px solid var(--pd-accent);
+  background: rgba(2,6,23,.88); color: var(--pd-accent); font-size: clamp(15px, 1.35vw, 24px); font-weight: 700; text-decoration: none; box-shadow: 0 6px 24px rgba(0,0,0,.45); }
+.pd .pd-start-video { color: var(--pd-accent); }
+.pd-start-video:hover, .pd-start-video:focus-visible { background: var(--pd-accent); color: #04111f; outline: 3px solid #fff; outline-offset: 3px; }
+.pd-start:hover .pd-start-btn:not(:hover):not(:focus-visible) { background: var(--pd-accent); outline: 0; }   /* only the control under the pointer lights up */

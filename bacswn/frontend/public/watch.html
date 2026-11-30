@@ -94,7 +94,7 @@
 <p>Here is the CORSIA oversight register: a working demonstration, with fictional data. First, a letter of authorisation is dropped in. SkyWatch reads the letter and checks it against the national registry: CORSIA use, vintages, quantity and the corresponding adjustment. The record is filled in, and anything unclear is listed for the reviewer. A person still decides. Now, a tour of the register. The register at a glance: every airline The Bahamas oversees, for one CORSIA period. What each one owes, what it has cancelled, and what is still short. Airline by airline, verified emissions set the offsetting requirement. Cancelled units and eligible fuel reduce it, and the rest is the shortfall. Each verified emissions report is compared with the flights observed in Bahamian airspace: in this demonstration, simulated ones. Every cancelled unit is a claim, with its registry, serial numbers and vintage, and a live check against the national registry. Problems are flagged automatically: double claims, units never authorised for CORSIA, missing adjustments and unusual figures. SkyWatch can explain any finding on request. Registry statements and letters of authorisation are checked against every claim, so each unit is counted once. And a person decides. Reviewers verify, reject or reopen each claim, helped by a SkyWatch brief, and every decision is kept permanently. Finally, the state exports its claim lists and its report to the registry and to ICAO in one click. That is independent verification a regulator could actually run.</p>
 <h3><span class="t">6:51</span> Demo: the storm, measured</h3>
 <p>The third theme is the weather: how much hurricane risk a blue-carbon project really carries. This is Hurricane Dorian: the real NOAA track, replayed hour by hour over four illustrative blue-carbon projects. Watch how long each site sits under hurricane-force winds: some for 35 hours, others not at all. Same storm, very different exposure. A flat buffer treats every project alike. Measured exposure sizes each buffer to its real risk: smaller for well-sited projects, larger where the storms really hit.</p>
-<h3><span class="t">7:45</span> Recap</h3>
+<h3><span class="t">7:46</span> Recap</h3>
 <p>To recap. The Bahamas has the law, the registry, the carbon and the buyers. Three things stand in the way, one for each theme. CORSIA supply: no letter today; with the state&#x27;s own data, authorised in minutes. Market integrity: claims nobody checks; with SkyWatch, every claim checked against what is observed. Blue carbon investment: blind in storms; with SkyWatch, measured risk at every site. Together, that would turn Caribbean blue carbon from a bottleneck into bankable credits that airlines can use and investors can fund.</p>
 <h3><span class="t">8:21</span> Questions?</h3>
 <p>Thank you for watching. Scan the code on screen to open these slides and the live demos on your phone, or download the slides as a PDF.</p>
@@ -170,6 +170,8 @@
   v.controls = false; v.removeAttribute('controlslist');
   $('capbar').hidden = false; $('controls').hidden = false;
   playState(); showTime(0); sync();
+  // opened from a "Watch the video" button on the slides: start playing (if the browser refuses, Play is one click away)
+  if (/[?&]play=1/.test(location.search)) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
 })();
 </script>
 </body>

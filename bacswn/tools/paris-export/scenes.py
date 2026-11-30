@@ -400,7 +400,6 @@ def slides(demo_videos=None):
             els = chain_slide(s)
         if s.get("stage"):
             els = rail(s["stage"]) + els
-        if k not in ("intro", "questions"):          # small, bottom right (the first and last slides show it large)
-            els = els + [logo(1722, 973, 150)]
+        els = els + [logo(1722, 973, 150)]           # small, bottom right, on every slide (the first and last also show it large)
         out.append((s, els))
     return out

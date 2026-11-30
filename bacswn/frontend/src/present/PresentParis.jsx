@@ -407,7 +407,11 @@ export default function PresentParis() {
     if (STATIC) return undefined
     const onKey = (e) => {
       if (e.target.closest?.('input, textarea, select')) return
-      if (!started) { if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); start() } return }
+      if (!started) {
+        if (e.target.closest?.('a')) return                       // Enter on "Watch the video" follows the link
+        if (['ArrowRight', 'PageDown', ' ', 'Enter'].includes(e.key)) { e.preventDefault(); start() }
+        return
+      }
       if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); forward() }
       else if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); go(index - 1, true) }
       else if (e.key === 'p' || e.key === 'P' || e.key === 'k' || e.key === 'K') setPlaying(p => !p)
@@ -429,8 +433,8 @@ export default function PresentParis() {
         <div key={slide.id} className="pd-slide" role="group" aria-roledescription="slide"
           aria-label={`${index + 1} of ${deck.slides.length}: ${slide.headline}`}>
           <Slide slide={slide} step={step} onOpenDemo={openDemo} />
-          {/* the logo: large on the first and last slides (drawn by those slides), small in the corner of the others */}
-          {slide.kind !== 'intro' && slide.kind !== 'questions' && <img className="pd-logo corner" src={logoUrl} alt="BACSWN" width="150" height="71" />}
+          {/* the logo: small in the bottom-right corner of every slide; the first and last slides also show it large */}
+          <img className="pd-logo corner" src={logoUrl} alt="BACSWN" width="150" height="71" />
         </div>
         {!STATIC && <p className="sr-only" aria-live="polite">{`Slide ${index + 1} of ${deck.slides.length}: ${slide.headline}`}</p>}
         {!STATIC && started && (
@@ -450,10 +454,17 @@ export default function PresentParis() {
         )}
       </div>
       {!started && (
-        <button type="button" className="pd-start" onClick={start} aria-label="Start the presentation in full screen">
-          <span className="pd-start-btn"><Play aria-hidden="true" focusable="false" strokeWidth={2.25}><title>Start</title></Play>Start the presentation</span>
+        <div className="pd-start" onClick={start}>{/* a click anywhere starts the show; the two controls are the keyboard and screen-reader way in */}
+          <button type="button" className="pd-start-btn" onClick={(e) => { e.stopPropagation(); start() }} aria-label="Start the presentation in full screen">
+            <Play aria-hidden="true" focusable="false" strokeWidth={2.25}><title>Start</title></Play>Start the presentation
+          </button>
+          {deck.video && (
+            <a className="pd-start-video" href={`${deck.video.path}?play=1`} onClick={(e) => e.stopPropagation()}>
+              <CirclePlay aria-hidden="true" focusable="false" strokeWidth={2.25}><title>Video</title></CirclePlay>{deck.video.label}
+            </a>
+          )}
           {SELF && <span className="pd-start-hint">Press → (or the arrow buttons) to move on.<br />The demos on slides 6 and 7 are live: try them.</span>}
-        </button>
+        </div>
       )}
       {demo && (
         <div className="pd-frame">

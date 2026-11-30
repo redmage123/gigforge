@@ -71,7 +71,7 @@ tl = {"length": length, "lines": lines, "events": events, "click_after_capture_s
 print(f"opening line dropped: {R} s; letter screencast at {clip_at:.1f} s for {CL} s; total {length:.1f} s")
 
 # 1. where the show starts in the capture: the frame on which the Start button disappears
-guess = tl["click_after_capture_start"]; w0 = max(0, guess - 2.0); X, Y, W, H = 1288, 502, 420, 76
+guess = tl["click_after_capture_start"]; w0 = max(0, guess - 2.0); X, Y, W, H = 1200, 380, 640, 320
 raw = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{w0}", "-t", "5", "-i", str(V / "raw.mp4"), "-vf", f"crop={W}:{H}:{X}:{Y},format=gray",
                       "-f", "rawvideo", "-"], capture_output=True, check=True).stdout
 fr = np.frombuffer(raw, np.uint8).reshape(-1, H, W).astype(np.int16)

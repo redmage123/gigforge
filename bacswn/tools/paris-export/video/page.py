@@ -177,6 +177,8 @@ out.write_text(f"""<!doctype html>
   v.controls = false; v.removeAttribute('controlslist');
   $('capbar').hidden = false; $('controls').hidden = false;
   playState(); showTime(0); sync();
+  // opened from a "Watch the video" button on the slides: start playing (if the browser refuses, Play is one click away)
+  if (/[?&]play=1/.test(location.search)) {{ var p = v.play(); if (p && p.catch) p.catch(function () {{}}); }}
 }})();
 </script>
 </body>

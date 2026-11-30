@@ -16,6 +16,9 @@ environment with `kokoro`, `soundfile`, `playwright`, `numpy`, and the preview s
    over the recording and writes `W/video/out/`.
 4. `python page.py W frontend/public/watch.html`: the watch page with the transcript.
 
-The narration is in the third person: it does not imitate the speaker. `script.json` holds spoken forms
-for words the voice reads badly ("Bahamas" with a clear "bah", "Strachan" as "Strawn", "CORSIA").
+The narration is in the third person: it does not imitate the speaker. SkyWatch Bahamas is described as a
+proposal ("would"), not as a deployed system. `script.json` holds spoken forms for words the voice reads
+badly ("Strachan" as "Strawn", "CORSIA"). "Bahamas" gets special care (no stress on "Ba", and not
+"bih-hamas"): `synth_k.py` tries several phoneme spellings per sentence, keeps the first that `hear.py`
+(a phoneme recogniser) hears right, and turns that syllable down until it is quieter than the stressed one.
 `python verify.py W video.mp4` checks the result: speech against captions, and how "Bahamas" is said.

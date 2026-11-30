@@ -11,11 +11,11 @@
      "say": "This is the talk given by Michael Strawn, Chief Operating Officer of the Bahamas Aviation, Climate and Severe Weather Network, at the Global Carbon Markets Conference in Paris."
     },
     {
-     "text": "BACSWN, known as SkyWatch Bahamas, runs a weather, airspace and emergency network for The Bahamas.",
-     "say": "The network, known as SkyWatch Bahamas, runs a weather, airspace and emergency network for The Bahamas."
+     "text": "BACSWN, known as SkyWatch Bahamas, is a proposed weather, airspace and emergency network for The Bahamas. It is a proposal: it has not been deployed yet.",
+     "say": "The network, known as SkyWatch Bahamas, is a proposed weather, airspace and emergency network for The Bahamas. It is a proposal: it has not been deployed yet."
     },
     "A year ago in Barcelona, the question on the CORSIA panel was what airlines need. Today, it is what governments can do.",
-    "The talk covers four things: how the system works for The Bahamas today, the problems that stop it delivering, how SkyWatch Bahamas is solving them, and the solution working.",
+    "The talk covers four things: how the system works for The Bahamas today, the problems that stop it delivering, how SkyWatch Bahamas would solve them, and a demonstration of the solution.",
     "Then a short recap."
    ]
   },
@@ -39,7 +39,7 @@
     "One: the signature, which holds back CORSIA supply.",
     "Before an airline can use a credit, the government must sign a letter of authorisation and commit to a corresponding adjustment.",
     "That is a promise the state must stand behind for years, and without data of its own, the safe answer is to wait.",
-    "At the time of writing, The Bahamas had not yet authorised a single credit.",
+    "At the time of this video, The Bahamas has not yet authorised a single credit.",
     "Two: trust, which is market integrity. When an airline claims a credit, who checks it?",
     "Serial numbers claimed twice, or units that were never authorised: both pass a paper check.",
     "Three: the weather, which decides Caribbean blue carbon investment.",
@@ -54,13 +54,13 @@
    "slide": 3,
    "lines": [
     "The answer is to give the state its own evidence.",
-    "SkyWatch Bahamas already runs the weather and airspace network over The Bahamas. It turns that data into evidence the government can use to sign, check and price credits, theme by theme.",
+    "SkyWatch Bahamas would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits, theme by theme.",
     "One: authorise in minutes, to unlock CORSIA supply.",
-    "AI reads a letter of authorisation, fills in the record and checks it against the national registry, so the state can sign knowing the numbers hold up. A person still decides.",
+    "AI would read a letter of authorisation, fill in the record and check it against the national registry, so the state can sign knowing the numbers hold up. A person still decides.",
     "Two: check every claim, to strengthen market integrity.",
-    "Each airline's report is compared with the flights actually observed in Bahamian airspace, and every unit with the registry and the letter.",
+    "Each airline's report would be compared with the flights the network observes in Bahamian airspace, and every unit with the registry and the letter.",
     "Three: measure every storm, for Caribbean blue carbon investment.",
-    "A dense, hardened network of stations keeps measuring wind and surge at each project site, right through a hurricane, so investors see measured risk instead of guesses.",
+    "A dense, hardened network of stations would keep measuring wind and surge at each project site, right through a hurricane, so investors see measured risk instead of guesses.",
     "The result: bankable credits, with buffers sized to real risk, that airlines can use and investors can fund."
    ]
   },
@@ -68,7 +68,7 @@
    "id": "demo-1",
    "slide": 4,
    "lines": [
-    "Here is the CORSIA oversight register, live.",
+    "Here is the CORSIA oversight register: a working demonstration, with fictional data.",
     "In the talk, a letter of authorisation is dropped in: AI reads it, fills in the record, and the system checks it against the national registry. A person still decides.",
     "This guided tour shows how the register works."
    ],
@@ -80,7 +80,7 @@
      "Airline by airline, verified emissions set the offsetting requirement. Cancelled units and eligible fuel reduce it, and the rest is the shortfall."
     ],
     [
-     "Each verified emissions report is compared with the flights SkyWatch Bahamas itself observed in Bahamian airspace."
+     "Each verified emissions report is compared with the flights observed in Bahamian airspace: in this demonstration, simulated ones."
     ],
     [
      "Every cancelled unit is a claim, with its registry, serial numbers and vintage, and a live check against the national registry."
@@ -96,7 +96,7 @@
     ],
     [
      "Finally, the state exports its claim lists and its report to the registry and to ICAO in one click.",
-     "That is independent verification a regulator can actually run."
+     "That is independent verification a regulator could actually run."
     ]
    ]
   },
@@ -121,9 +121,9 @@
     "To recap. The Bahamas has the law, the registry, the carbon and the buyers.",
     "Three things stand in the way, one for each theme.",
     "CORSIA supply: no letter today; with the state's own data, authorised in minutes.",
-    "Market integrity: claims nobody checks; now every claim is checked against what is observed.",
-    "Blue carbon investment: blind in storms; now measured risk at every site.",
-    "Together, that turns Caribbean blue carbon from a bottleneck into bankable credits that airlines can use and investors can fund."
+    "Market integrity: claims nobody checks; with SkyWatch, every claim checked against what is observed.",
+    "Blue carbon investment: blind in storms; with SkyWatch, measured risk at every site.",
+    "Together, that would turn Caribbean blue carbon from a bottleneck into bankable credits that airlines can use and investors can fund."
    ]
   },
   {
@@ -139,9 +139,45 @@
  "say": {
   "CORSIA": "Corsia",
   "Michael Strachan": "Michael Strawn",
-  "NOAA": "Noah",
-  "Bahamas": "[Bahamas](/bˌɑhˈɑməz/)",
-  "Bahamian": "[Bahamian](/bɑhˈAmijən/)",
-  "Bahama": "[Bahama](/bˌɑhˈɑmə/)"
+  "NOAA": "Noah"
+ },
+ "bahamas": {
+  "words": {
+   "Bahamas": "b{0}hˈ{1}məz",
+   "Bahama": "b{0}hˈ{1}mə",
+   "Bahamian": "b{0}hˈAmijən"
+  },
+  "tries": [
+   [
+    "ə",
+    "ɑː"
+   ],
+   [
+    "ɐ",
+    "ɑː"
+   ],
+   [
+    "ɐ",
+    "ɑ"
+   ],
+   [
+    "ə",
+    "ɑ"
+   ],
+   [
+    "ʌ",
+    "ɑː"
+   ],
+   [
+    "ʌ",
+    "ɑ"
+   ],
+   [
+    "ɑ",
+    "ɑː"
+   ]
+  ],
+  "target_db": -2.0,
+  "max_cut_db": 8.0
  }
 }

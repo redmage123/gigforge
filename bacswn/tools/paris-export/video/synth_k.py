@@ -3,6 +3,7 @@ import json, re, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro import KPipeline
+import hear
 S = Path(sys.argv[1]); T = S / "tts"; RATE = 24000
 sc = json.loads((T / "script.json").read_text())
 pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
@@ -16,13 +17,46 @@ def trim(a, pad=0.06):
     return a[max(0, loud[0] - int(pad * RATE)): loud[-1] + int(pad * RATE)] if len(loud) else a
 
 
+def speak(say):
+    return trim(np.concatenate([r.audio.numpy() for r in pipe(say, voice=sc["voice"], speed=1.0)]))
+
+
 def synth(line, name=None):
     global n
     text, say = (line, line) if isinstance(line, str) else (line["text"], line.get("say", line["text"]))
-    for a, b in sc["say"].items():      # whole words only ("Bahama" must not match inside "Bahamas")
+    for a, b in sc["say"].items():      # whole words only
         say = re.sub(rf"\b{re.escape(a)}\b", b, say)
     f = out / (name or f"{n:03d}.wav"); n += 0 if name else 1
-    audio = trim(np.concatenate([r.audio.numpy() for r in pipe(say, voice=sc["voice"], speed=1.0)]))
+    B = sc["bahamas"]
+    if re.search(r"\bBaham", say):
+        # "Bahamas" with no stress on "Ba": keep the first spelling whose first vowel is not heard as "ih/ee"
+        # (weak vowels first, then full ones), then turn that syllable down until it is quieter than the "HA".
+        best = None
+        for first, stressed in B["tries"]:
+            cand = say
+            for w, ph in B["words"].items():
+                cand = re.sub(rf"\b{w}\b", f"[{w}](/{ph.format(first, stressed)}/)", cand)
+            audio = speak(cand); heard = hear.bah(audio, RATE)
+            wrong = sum(h[0] in hear.BAD_FIRST for h in heard) + (0 if len(heard) == len(re.findall(r"\bBaham", say)) else 1)
+            if best is None or wrong < best[0]:
+                best = (wrong, cand, audio, heard, first + "h" + stressed)
+            if wrong == 0:
+                break
+        wrong, say, audio, heard, picked = best
+        audio = audio.copy(); cuts = []
+        for _v, d, t0, t1 in heard:
+            cut = min(B["max_cut_db"], max(0.0, d - B["target_db"]))
+            if cut > 0.5:
+                a0, a1 = max(0, int((t0 - 0.01) * RATE)), int(t1 * RATE); ramp = int(0.012 * RATE)
+                g = np.full(a1 - a0, 10 ** (-cut / 20), np.float32)
+                g[:ramp] = np.linspace(1, g[0], ramp); g[-ramp:] = np.linspace(g[0], 1, ramp)
+                audio[a0:a1] *= g
+            cuts.append(round(cut, 1))
+        after = hear.bah(audio, RATE)
+        print(f"  b{picked}: heard {[(h[0], h[1]) for h in heard]} cut {cuts} dB -> {[(h[0], h[1]) for h in after]}"
+              f"{'  ** still heard wrong **' if wrong else ''} | {text[:42]}", flush=True)
+    else:
+        audio = speak(say)
     sf.write(str(f), audio, RATE, subtype="PCM_16")
     return {"text": text, "say": say, "file": str(f), "dur": round(len(audio) / RATE, 3)}
 

@@ -89,6 +89,7 @@ out.write_text(f"""<!doctype html>
         <span id="time" aria-hidden="true">0:00 / {int(tl['length'] // 60)}:{int(tl['length'] % 60):02d}</span>
       </div>
       <button type="button" id="mute" aria-pressed="false">Mute</button>
+      <button type="button" id="loop" aria-pressed="false">Loop</button>
       <button type="button" id="cc" aria-pressed="true">Captions</button>
       <button type="button" id="fs" aria-pressed="false">Full screen</button>
     </div>
@@ -107,11 +108,11 @@ out.write_text(f"""<!doctype html>
   </details>
 </main>
 <script>
-// The player's own controls, under the picture: play, a slider to move through the video, mute, captions, full screen.
+// The player's own controls, under the picture: play, a slider to move through the video, mute, loop, captions, full screen.
 // Captions go in the bar under the video, not over the slide. Without this script the browser's controls and captions show.
 (function () {{
   var $ = function (id) {{ return document.getElementById(id); }};
-  var v = $('video'), player = $('player'), cap = $('cap'), cc = $('cc'), fs = $('fs'), pp = $('playpause'), seek = $('seek'), time = $('time'), mute = $('mute');
+  var v = $('video'), player = $('player'), cap = $('cap'), cc = $('cc'), fs = $('fs'), pp = $('playpause'), seek = $('seek'), time = $('time'), mute = $('mute'), loop = $('loop');
   var track = v.textTracks && v.textTracks[0];
   var on = true, dragging = false;
   function mmss(t) {{ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }}
@@ -138,6 +139,9 @@ out.write_text(f"""<!doctype html>
   // sound
   mute.addEventListener('click', function () {{ v.muted = !v.muted; mute.setAttribute('aria-pressed', String(v.muted)); }});
   v.addEventListener('volumechange', function () {{ mute.setAttribute('aria-pressed', String(v.muted)); }});
+
+  // loop: start again from the beginning each time the end is reached
+  loop.addEventListener('click', function () {{ v.loop = !v.loop; loop.setAttribute('aria-pressed', String(v.loop)); }});
 
   // captions, in the bar under the video
   function showCaption() {{

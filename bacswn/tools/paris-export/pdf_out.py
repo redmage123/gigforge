@@ -131,7 +131,7 @@ class Stage:
 
 CAPTIONS = {
     "title": "How the Bahamas can turn CORSIA's authorisation bottleneck into blue-carbon credits airlines can trust and buy.",
-    "intro": "Michael Strachan, CEO of BACSWN (SkyWatch Bahamas). Today: the system as it stands, the problems, our solution, a demo, and a recap.",
+    "intro": "Michael Strachan, COO of BACSWN (SkyWatch Bahamas). Today: the system as it stands, the problems, our solution, a demo, and a recap.",
     "system": "The Bahamas has the pieces: a 2022 carbon market law, a national emissions registry, a blue carbon programme, and airlines under CORSIA that need 200–250 million eligible units by January 2028.",
     "problems": "They don't connect: no letter of authorisation has been signed, claims can't be independently checked, and storms blind the evidence (Freeport's reports stopped for 10½ days in Dorian). Zero Bahamian credits reach airlines.",
     "solution": "The state's own evidence: BACSWN already runs the weather and airspace network over The Bahamas, and turns that data into evidence the government can use to sign, check and price credits. AI reads and checks each letter of authorisation; every claim is checked against observed flights and the registry; hardened stations measure every storm at each project site; so buffers follow real risk and credits become bankable.",

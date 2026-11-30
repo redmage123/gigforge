@@ -1,11 +1,11 @@
 {
   "title": "From bottleneck to bankable",
   "event": "Global Carbon Markets Conference · Paris · December 2026",
-  "speaker": "Michael Strachan · CEO, BACSWN",
+  "speaker": "Michael Strachan · COO, BACSWN",
   "joinUrl": "pcc.ai-elevate.ai/present/paris",
   "presenter": {
     "name": "Michael Strachan",
-    "role": "CEO",
+    "role": "COO",
     "org": "BACSWN",
     "tagline": "SkyWatch Bahamas · weather, airspace and emergency network for The Bahamas"
   },
@@ -38,7 +38,7 @@
       "minutes": 0.75,
       "headline": "From bottleneck to bankable",
       "sub": "CORSIA and the Bahamas",
-      "notes": "Good morning. I'm Michael Strachan, CEO of BACSWN, SkyWatch Bahamas: we run a weather, airspace and emergency network for The Bahamas. A year ago in Barcelona the question on the CORSIA panel was what airlines need. Today it's what governments can do. In the next twenty minutes I'll tell you four things: how the system works for the Bahamas today, the problems that stop it delivering, how we are solving them, and then I'll show you the solution working. At the end I'll recap, and take your questions."
+      "notes": "Good morning. I'm Michael Strachan, COO of BACSWN, SkyWatch Bahamas: we run a weather, airspace and emergency network for The Bahamas. A year ago in Barcelona the question on the CORSIA panel was what airlines need. Today it's what governments can do. In the next twenty minutes I'll tell you four things: how the system works for the Bahamas today, the problems that stop it delivering, how we are solving them, and then I'll show you the solution working. At the end I'll recap, and take your questions."
     },
     {
       "id": "system",

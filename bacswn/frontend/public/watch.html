@@ -52,7 +52,7 @@
   <h1>From bottleneck to bankable</h1>
   <p class="by">Michael Strachan · COO, BACSWN · Global Carbon Markets Conference · Paris · December 2026</p>
   <div class="player" id="player">
-    <video id="video" controls playsinline preload="metadata" poster="/media/Paris_From_Bottleneck_to_Bankable_poster.jpg" aria-describedby="about">
+    <video id="video" controls playsinline loop preload="metadata" poster="/media/Paris_From_Bottleneck_to_Bankable_poster.jpg" aria-describedby="about">
       <source src="/media/Paris_From_Bottleneck_to_Bankable_video.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/media/Paris_From_Bottleneck_to_Bankable_video.vtt" default>
       Your browser can't play this video. <a href="/media/Paris_From_Bottleneck_to_Bankable_video.mp4">Download the video</a>.
@@ -65,7 +65,7 @@
         <span id="time" aria-hidden="true">0:00 / 8:33</span>
       </div>
       <button type="button" id="mute" aria-pressed="false">Mute</button>
-      <button type="button" id="loop" aria-pressed="false">Loop</button>
+      <button type="button" id="loop" aria-pressed="true">Loop</button>
       <button type="button" id="cc" aria-pressed="true">Captions</button>
       <button type="button" id="fs" aria-pressed="false">Full screen</button>
     </div>
@@ -133,7 +133,8 @@
   mute.addEventListener('click', function () { v.muted = !v.muted; mute.setAttribute('aria-pressed', String(v.muted)); });
   v.addEventListener('volumechange', function () { mute.setAttribute('aria-pressed', String(v.muted)); });
 
-  // loop: start again from the beginning each time the end is reached
+  // loop: start again from the beginning each time the end is reached (on unless the viewer turns it off)
+  loop.setAttribute('aria-pressed', String(v.loop));
   loop.addEventListener('click', function () { v.loop = !v.loop; loop.setAttribute('aria-pressed', String(v.loop)); });
 
   // captions, in the bar under the video

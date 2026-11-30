@@ -76,7 +76,7 @@ out.write_text(f"""<!doctype html>
   <h1>{html.escape(deck['title'])}</h1>
   <p class="by">{html.escape(deck['speaker'])} · {html.escape(deck['event'])}</p>
   <div class="player" id="player">
-    <video id="video" controls playsinline preload="metadata" poster="/media/{NAME}_poster.jpg" aria-describedby="about">
+    <video id="video" controls playsinline loop preload="metadata" poster="/media/{NAME}_poster.jpg" aria-describedby="about">
       <source src="/media/{NAME}_video.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/media/{NAME}_video.vtt" default>
       Your browser can't play this video. <a href="/media/{NAME}_video.mp4">Download the video</a>.
@@ -89,7 +89,7 @@ out.write_text(f"""<!doctype html>
         <span id="time" aria-hidden="true">0:00 / {int(tl['length'] // 60)}:{int(tl['length'] % 60):02d}</span>
       </div>
       <button type="button" id="mute" aria-pressed="false">Mute</button>
-      <button type="button" id="loop" aria-pressed="false">Loop</button>
+      <button type="button" id="loop" aria-pressed="true">Loop</button>
       <button type="button" id="cc" aria-pressed="true">Captions</button>
       <button type="button" id="fs" aria-pressed="false">Full screen</button>
     </div>
@@ -140,7 +140,8 @@ out.write_text(f"""<!doctype html>
   mute.addEventListener('click', function () {{ v.muted = !v.muted; mute.setAttribute('aria-pressed', String(v.muted)); }});
   v.addEventListener('volumechange', function () {{ mute.setAttribute('aria-pressed', String(v.muted)); }});
 
-  // loop: start again from the beginning each time the end is reached
+  // loop: start again from the beginning each time the end is reached (on unless the viewer turns it off)
+  loop.setAttribute('aria-pressed', String(v.loop));
   loop.addEventListener('click', function () {{ v.loop = !v.loop; loop.setAttribute('aria-pressed', String(v.loop)); }});
 
   // captions, in the bar under the video

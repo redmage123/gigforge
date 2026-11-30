@@ -36,21 +36,27 @@ out.write_text(f"""<!doctype html>
   main {{ max-width: 1100px; margin: 0 auto; padding: 28px 16px 56px; }}
   h1 {{ font-size: clamp(28px, 4.2vw, 44px); line-height: 1.15; margin: 0 0 6px; letter-spacing: -.5px; }}
   .by {{ margin: 0 0 20px; color: var(--gold); font-weight: 700; }}
-  /* The player: the video, and under it a bar for the captions, so they never cover the slide. */
+  /* The player: the video, then the captions, then the controls, all under the picture so nothing covers the slide. */
   .player {{ border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #000; }}
   video {{ display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; }}
-  .capbar {{ display: flex; align-items: center; gap: 12px; padding: 10px 14px; background: #000; border-top: 1px solid var(--line); }}
-  #cap {{ flex: 1; margin: 0; min-height: 2.7em; display: flex; align-items: center; justify-content: center; text-align: center;
+  .capbar {{ padding: 10px 14px 0; background: #000; border-top: 1px solid var(--line); }}
+  #cap {{ margin: 0; min-height: 2.7em; display: flex; align-items: center; justify-content: center; text-align: center;
           color: #fff; font-size: clamp(16px, 2.1vw, 22px); line-height: 1.35; }}
-  .capbar button {{ flex: none; padding: 8px 14px; border: 2px solid var(--accent); border-radius: 999px; background: var(--card); color: var(--accent);
-                    font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }}
-  .capbar button[aria-pressed="true"] {{ background: var(--accent); color: #04111f; }}
-  .capbar button:hover, .capbar button:focus-visible {{ outline: 3px solid #fff; outline-offset: 2px; }}
-  .capbar button[hidden] {{ display: none; }}
+  .controls {{ display: flex; flex-wrap: wrap; align-items: center; gap: 10px 12px; padding: 10px 14px 12px; background: #000; }}
+  .controls button {{ flex: none; min-height: 40px; padding: 8px 14px; border: 2px solid var(--accent); border-radius: 999px; background: var(--card);
+                      color: var(--accent); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }}
+  .controls button[aria-pressed="true"] {{ background: var(--accent); color: #04111f; }}
+  .controls button:hover, .controls button:focus-visible {{ outline: 3px solid #fff; outline-offset: 2px; }}
+  .controls [hidden] {{ display: none; }}
+  #playpause {{ min-width: 84px; }}
+  .seek {{ flex: 1 1 260px; display: flex; align-items: center; gap: 10px; min-width: 0; }}
+  #seek {{ flex: 1; min-width: 0; height: 28px; margin: 0; accent-color: var(--accent); cursor: pointer; }}
+  #seek:focus-visible {{ outline: 3px solid #fff; outline-offset: 2px; border-radius: 6px; }}
+  #time {{ flex: none; color: #fff; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }}
   .player:fullscreen {{ display: flex; flex-direction: column; border: 0; border-radius: 0; width: 100vw; height: 100vh; }}
   .player:fullscreen video {{ flex: 1; min-height: 0; height: auto; aspect-ratio: auto; object-fit: contain; }}
   .player:fullscreen #cap {{ font-size: clamp(20px, 2.4vw, 34px); }}
-  @media (max-width: 600px) {{ #cap {{ min-height: 4.05em; }} .capbar {{ flex-wrap: wrap; justify-content: center; }} #cap {{ flex-basis: 100%; }} }}
+  @media (max-width: 600px) {{ #cap {{ min-height: 4.05em; }} .seek {{ flex-basis: 100%; order: -1; }} .controls {{ justify-content: center; }} }}
   .note {{ color: var(--dim); font-size: 16px; margin: 12px 0 0; }}
   .links {{ display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0 0; padding: 0; list-style: none; }}
   .links a {{ display: inline-block; padding: 10px 18px; border: 2px solid var(--accent); border-radius: 999px; color: var(--accent);
@@ -70,16 +76,23 @@ out.write_text(f"""<!doctype html>
   <h1>{html.escape(deck['title'])}</h1>
   <p class="by">{html.escape(deck['speaker'])} · {html.escape(deck['event'])}</p>
   <div class="player" id="player">
-    <video id="video" controls playsinline controlslist="nofullscreen" preload="metadata" poster="/media/{NAME}_poster.jpg" aria-describedby="about">
+    <video id="video" controls playsinline preload="metadata" poster="/media/{NAME}_poster.jpg" aria-describedby="about">
       <source src="/media/{NAME}_video.mp4" type="video/mp4">
       <track kind="captions" srclang="en" label="English" src="/media/{NAME}_video.vtt" default>
       Your browser can't play this video. <a href="/media/{NAME}_video.mp4">Download the video</a>.
     </video>
-    <div class="capbar" id="capbar" hidden>
-      <p id="cap" aria-hidden="true"></p>
+    <div class="capbar" id="capbar" hidden><p id="cap" aria-hidden="true"></p></div>
+    <div class="controls" id="controls" role="group" aria-label="Video controls" hidden>
+      <button type="button" id="playpause">Play</button>
+      <div class="seek">
+        <input type="range" id="seek" min="0" max="{round(tl['length'])}" step="1" value="0" aria-label="Position in the video">
+        <span id="time" aria-hidden="true">0:00 / {int(tl['length'] // 60)}:{int(tl['length'] % 60):02d}</span>
+      </div>
+      <button type="button" id="mute" aria-pressed="false">Mute</button>
       <button type="button" id="cc" aria-pressed="true">Captions</button>
       <button type="button" id="fs" aria-pressed="false">Full screen</button>
     </div>
+  </div>
   </div>
   <p class="note" id="about">The talk in {mins} minutes, including the two demos. Captions show under the video; the full transcript is below.</p>
   <ul class="links">
@@ -94,42 +107,71 @@ out.write_text(f"""<!doctype html>
   </details>
 </main>
 <script>
-// Captions go in the bar under the video, not over the slide. Without this script the browser's own captions show.
+// The player's own controls, under the picture: play, a slider to move through the video, mute, captions, full screen.
+// Captions go in the bar under the video, not over the slide. Without this script the browser's controls and captions show.
 (function () {{
-  var v = document.getElementById('video'), player = document.getElementById('player'), bar = document.getElementById('capbar');
-  var cap = document.getElementById('cap'), cc = document.getElementById('cc'), fs = document.getElementById('fs');
+  var $ = function (id) {{ return document.getElementById(id); }};
+  var v = $('video'), player = $('player'), cap = $('cap'), cc = $('cc'), fs = $('fs'), pp = $('playpause'), seek = $('seek'), time = $('time'), mute = $('mute');
   var track = v.textTracks && v.textTracks[0];
-  if (!track) return;
-  var on = true;
+  var on = true, dragging = false;
+  function mmss(t) {{ t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + ('0' + (t % 60)).slice(-2); }}
+  function words(t) {{ t = Math.max(0, Math.floor(t || 0)); var m = Math.floor(t / 60), s = t % 60; return (m ? m + (m === 1 ? ' minute ' : ' minutes ') : '') + s + (s === 1 ? ' second' : ' seconds'); }}
+  function length() {{ return isFinite(v.duration) && v.duration > 0 ? v.duration : Number(seek.max); }}
   function videoOnlyFullscreen() {{ return document.fullscreenElement === v || v.webkitDisplayingFullscreen === true; }}
-  function show() {{
-    var cues = track.activeCues, text = [];
+
+  // play / pause
+  function playState() {{ pp.textContent = v.paused ? 'Play' : 'Pause'; }}
+  pp.addEventListener('click', function () {{ if (v.paused) v.play(); else v.pause(); }});
+  v.addEventListener('click', function () {{ if (!v.controls) {{ if (v.paused) v.play(); else v.pause(); }} }});
+  v.addEventListener('play', playState); v.addEventListener('pause', playState); v.addEventListener('ended', playState);
+
+  // the slider
+  function showTime(t) {{
+    time.textContent = mmss(t) + ' / ' + mmss(length());
+    seek.setAttribute('aria-valuetext', words(t) + ' of ' + words(length()));
+  }}
+  v.addEventListener('loadedmetadata', function () {{ seek.max = Math.floor(v.duration); showTime(v.currentTime); }});
+  v.addEventListener('timeupdate', function () {{ if (!dragging) {{ seek.value = Math.floor(v.currentTime); showTime(v.currentTime); }} }});
+  seek.addEventListener('input', function () {{ dragging = true; showTime(Number(seek.value)); }});
+  seek.addEventListener('change', function () {{ v.currentTime = Number(seek.value); dragging = false; }});
+
+  // sound
+  mute.addEventListener('click', function () {{ v.muted = !v.muted; mute.setAttribute('aria-pressed', String(v.muted)); }});
+  v.addEventListener('volumechange', function () {{ mute.setAttribute('aria-pressed', String(v.muted)); }});
+
+  // captions, in the bar under the video
+  function showCaption() {{
+    var cues = track ? track.activeCues : null, text = [];
     for (var i = 0; cues && i < cues.length; i++) text.push(cues[i].text);
     cap.textContent = on ? text.join(' ') : '';
   }}
   function sync() {{
+    if (!track) return;
     // The bar is not visible when the browser puts the video alone full screen: its own captions take over there.
     var want = videoOnlyFullscreen() && on ? 'showing' : 'hidden';
     if (track.mode !== want) track.mode = want;
-    show();
+    showCaption();
   }}
-  bar.hidden = false;
-  track.addEventListener('cuechange', show);
-  v.textTracks.addEventListener('change', function () {{
-    if (track.mode === 'showing' && !videoOnlyFullscreen()) {{ on = true; cc.setAttribute('aria-pressed', 'true'); }}   // turned on from the player's menu
-    sync();
-  }});
-  cc.addEventListener('click', function () {{ on = !on; cc.setAttribute('aria-pressed', String(on)); sync(); }});
+  if (track) {{
+    track.addEventListener('cuechange', showCaption);
+    v.textTracks.addEventListener('change', sync);
+    cc.addEventListener('click', function () {{ on = !on; cc.setAttribute('aria-pressed', String(on)); sync(); }});
+  }} else {{ cc.hidden = true; }}
+
+  // full screen: the whole player (picture, captions, controls); where only the video can go full screen (iPhone), that
+  function nativeControls() {{ v.controls = videoOnlyFullscreen(); }}
   if (player.requestFullscreen) {{
-    fs.addEventListener('click', function () {{
-      if (document.fullscreenElement) document.exitFullscreen(); else player.requestFullscreen().catch(function () {{}});
-    }});
-  }} else {{
-    fs.hidden = true; v.removeAttribute('controlslist');       // e.g. iPhone: only the video itself can go full screen
-  }}
-  document.addEventListener('fullscreenchange', function () {{ fs.setAttribute('aria-pressed', String(document.fullscreenElement === player)); sync(); }});
-  v.addEventListener('webkitbeginfullscreen', sync); v.addEventListener('webkitendfullscreen', sync);
-  sync();
+    fs.addEventListener('click', function () {{ if (document.fullscreenElement) document.exitFullscreen(); else player.requestFullscreen().catch(function () {{}}); }});
+  }} else if (v.webkitEnterFullscreen) {{
+    fs.addEventListener('click', function () {{ v.webkitEnterFullscreen(); }});
+  }} else {{ fs.hidden = true; }}
+  document.addEventListener('fullscreenchange', function () {{ fs.setAttribute('aria-pressed', String(document.fullscreenElement === player)); nativeControls(); sync(); }});
+  v.addEventListener('webkitbeginfullscreen', function () {{ nativeControls(); sync(); }});
+  v.addEventListener('webkitendfullscreen', function () {{ nativeControls(); sync(); }});
+
+  v.controls = false; v.removeAttribute('controlslist');
+  $('capbar').hidden = false; $('controls').hidden = false;
+  playState(); showTime(0); sync();
 }})();
 </script>
 </body>

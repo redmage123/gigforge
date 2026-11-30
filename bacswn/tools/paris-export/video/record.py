@@ -64,7 +64,7 @@ try:
         t0 = time.monotonic(); mark("start: slide " + label())
         time.sleep(1.2)
 
-        for sid in ("intro", "system", "problems", "solution"):
+        for sid in ("intro", "bluecarbon", "system", "problems", "solution"):
             for ln in meta[sid]["lines"]:
                 say(ln)
             time.sleep(0.6); next_slide(); time.sleep(1.0)

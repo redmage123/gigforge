@@ -13,7 +13,7 @@
   "text": "SkyWatch reads the letter and checks it against the national registry: CORSIA use, vintages, quantity and the corresponding adjustment.",
   "say": "SkyWatch reads the letter and checks it against the national registry: Corsia use, vintages, quantity and the corresponding adjustment.",
   "file": "/tmp/claude-1000/-home-bbrelin-bacswn/3668e558-513c-46a8-9dfd-798df342e3e0/scratchpad/tts/klines/x01.wav",
-  "dur": 8.366
+  "dur": 8.371
  },
  {
   "where": "letter",
@@ -21,7 +21,7 @@
   "text": "The record is filled in, and anything unclear is listed for the reviewer.",
   "say": "The record is filled in, and anything unclear is listed for the reviewer.",
   "file": "/tmp/claude-1000/-home-bbrelin-bacswn/3668e558-513c-46a8-9dfd-798df342e3e0/scratchpad/tts/klines/x02.wav",
-  "dur": 3.865
+  "dur": 3.874
  },
  {
   "where": "letter",
@@ -37,6 +37,6 @@
   "text": "Now, a tour of the register.",
   "say": "Now, a tour of the register.",
   "file": "/tmp/claude-1000/-home-bbrelin-bacswn/3668e558-513c-46a8-9dfd-798df342e3e0/scratchpad/tts/klines/x04.wav",
-  "dur": 1.666
+  "dur": 1.677
  }
 ]

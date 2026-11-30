@@ -132,6 +132,7 @@ class Stage:
 CAPTIONS = {
     "title": "How the Bahamas can turn CORSIA's authorisation bottleneck into blue-carbon credits airlines can trust and buy.",
     "intro": "Michael Strachan, COO of BACSWN (SkyWatch Bahamas, a proposed network). Today: the system as it stands, the problems, our solution, a demo, and a recap.",
+    "bluecarbon": "Blue carbon is the carbon that coastal ecosystems capture and store. Seagrass buries it in the seabed sediment for centuries, and The Bahamas has the largest seagrass ecosystem known (66,000 to 92,000 km²). Protecting it keeps that carbon out of the air: one credit for each tonne of carbon dioxide.",
     "system": "The Bahamas has the pieces: a 2022 carbon market law, a national emissions registry, a blue carbon programme, and airlines under CORSIA that need 200–250 million eligible units by January 2028.",
     "problems": "They don't connect: no letter of authorisation has been signed, claims can't be independently checked, and storms blind the evidence (Freeport's reports stopped for 10½ days in Dorian). Zero Bahamian credits reach airlines.",
     "solution": "The state's own evidence: BACSWN would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits. SkyWatch would read and check each letter of authorisation; every claim would be checked against observed flights and the registry; hardened stations would measure every storm at each project site; so buffers would follow real risk and credits become bankable.",
@@ -146,6 +147,8 @@ SOURCES = [
     "The Tribune, “PM: Measured progress over blue carbon credits” and “$25m plan to harness blue carbon” (25 Sep 2026); “Blue carbon spend to $100m” (12 Nov 2026).",
     "IATA, Supporting Alliance for CORSIA EEU Supply; ICAO joins (13 Oct 2026); CORSIA at ten (6 Oct 2026) — iata.org pressroom.",
     "ICAO, statement on CORSIA's tenth anniversary (Oct 2026) — icao.int.",
+    "Fourqurean et al., “Seagrass ecosystems as a globally significant carbon stock”, Nature Geoscience 5 (2012) — doi.org/10.1038/ngeo1477.",
+    "Gallagher et al., “Tiger sharks support the characterization of the world’s largest seagrass ecosystem”, Nature Communications 13 (2022) — doi.org/10.1038/s41467-022-33926-1.",
     "NOAA National Hurricane Center, HURDAT2 best track, Hurricane Dorian (AL052019) — nhc.noaa.gov/data/hurdat.",
     "Iowa Environmental Mesonet, ASOS/METAR archive, MYGF and MYNN, Aug–Sep 2019 — mesonet.agron.iastate.edu.",
 ]
@@ -284,7 +287,7 @@ DRIVE = [
                                 "point now, or the next slide once every point is showing."),
     ("5. Play / pause", "Press P, or the large round play/pause button bottom right, to hold a slide while you talk about it "
                        "or take a question. Press it again to carry on. The thin bar on that button shows the slide's 15 seconds."),
-    ("6. Live demos (slides 5 and 6)", "The demo is live on the slide itself, on the right: click and use it right there. "
+    ("6. Live demos (slides 6 and 7)", "The demo is live on the slide itself, on the right: click and use it right there. "
                                        "“Live demo” under a step switches the panel to that demo; the square button above the "
                                        "panel opens it full screen (the round ← at its top right comes back, and the show carries "
                                        "on by itself). Opening a demo pauses the show; to stay on a demo slide without opening it, press P. If you clicked "

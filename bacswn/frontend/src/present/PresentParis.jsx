@@ -1,8 +1,8 @@
 /**
  * Paris carbon-markets talk: full-screen presenter deck.
  *
- * What: eight slides that tell the audience what they will hear, tell them, then tell them
- * what they heard: introduction and agenda, the system today, the problems, our solution,
+ * What: nine slides that tell the audience what they will hear, tell them, then tell them
+ * what they heard: introduction and agenda, blue carbon in brief, the system today, the problems, our solution,
  * two demo slides, a recap and questions. Every point is an icon in a column; an arrow draws
  * down from each icon to the next as the talk reaches it.
  * Why: the talk is told with pictures and motion; the words live in the speaker notes.
@@ -25,7 +25,7 @@ import { BAHAMAS_PATH } from './bahamas-outline'
 import {
   ArrowLeft, ArrowRight, Ban, CirclePlay, Download, ExternalLink, Hourglass, CloudLightning, CopyX, Database, FileCheck2, FileSignature, FileX, Globe, Landmark, Lightbulb,
   ListChecks, MapPin, Maximize, MessageCircleQuestion, MonitorPlay, NotebookPen, Pause, Plane, Play, RadioTower, Scale,
-  SearchCheck, ShieldCheck, Smartphone, TrendingUp, TriangleAlert, UserRound, Waves, Wind,
+  SearchCheck, ShieldCheck, Smartphone, Sprout, TrendingUp, TriangleAlert, UserRound, Waves, Wind,
 } from 'lucide-react'
 import '@fontsource-variable/inter'
 import './present.css'
@@ -44,7 +44,7 @@ const STAGE_H = 1080
 /** Icons the deck JSON may name. */
 const ICONS = {
   Ban, CloudLightning, CopyX, Database, Hourglass, FileCheck2, FileSignature, FileX, Landmark, Lightbulb, ListChecks, MapPin,
-  MonitorPlay, Plane, RadioTower, Scale, SearchCheck, ShieldCheck, TrendingUp, TriangleAlert, UserRound, Waves, Wind,
+  MonitorPlay, Plane, RadioTower, Scale, SearchCheck, ShieldCheck, Sprout, TrendingUp, TriangleAlert, UserRound, Waves, Wind,
 }
 
 /**
@@ -447,7 +447,7 @@ export default function PresentParis() {
       {!started && (
         <button type="button" className="pd-start" onClick={start} aria-label="Start the presentation in full screen">
           <span className="pd-start-btn"><Play aria-hidden="true" focusable="false" strokeWidth={2.25}><title>Start</title></Play>Start the presentation</span>
-          {SELF && <span className="pd-start-hint">Press → (or the arrow buttons) to move on.<br />The demos on slides 5 and 6 are live: try them.</span>}
+          {SELF && <span className="pd-start-hint">Press → (or the arrow buttons) to move on.<br />The demos on slides 6 and 7 are live: try them.</span>}
         </button>
       )}
       {demo && (

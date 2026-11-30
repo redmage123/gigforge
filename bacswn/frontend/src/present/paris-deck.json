@@ -41,6 +41,42 @@
       "notes": "Good morning. I'm Michael Strachan, COO of BACSWN, SkyWatch Bahamas: our proposal for a weather, airspace and emergency network for The Bahamas. It is a proposal today; it is not deployed yet. A year ago in Barcelona the question on the CORSIA panel was what airlines need. Today it's what governments can do. In the next twenty minutes I'll tell you four things: how the system works for the Bahamas today, the problems that stop it delivering, how we propose to solve them, and then I'll show you a working demonstration. At the end I'll recap, and take your questions."
     },
     {
+      "id": "bluecarbon",
+      "kind": "chain",
+      "stage": 1,
+      "tone": "accent",
+      "minutes": 1.0,
+      "headline": "Blue carbon: carbon the sea stores",
+      "items": [
+        {
+          "icon": "Waves",
+          "label": "Blue carbon",
+          "detail": "Carbon stored by seagrass, mangroves and salt marshes"
+        },
+        {
+          "icon": "Sprout",
+          "label": "Seagrass buries it",
+          "detail": "Locked in the seabed sediment for centuries"
+        },
+        {
+          "icon": "TriangleAlert",
+          "label": "Damage releases it",
+          "detail": "A damaged meadow can give its carbon back to the air"
+        },
+        {
+          "icon": "ShieldCheck",
+          "label": "Protection earns credits",
+          "detail": "One credit = one tonne of carbon dioxide kept out of the air"
+        }
+      ],
+      "source": "Fourqurean et al., Nature Geoscience 2012 · Gallagher et al., Nature Communications 2022",
+      "stat": {
+        "value": "92,000",
+        "label": "km² of seagrass on the Bahama Banks, at the upper estimate: the largest seagrass ecosystem known"
+      },
+      "notes": "Before the system, one minute on blue carbon. Blue carbon is the carbon that coastal ecosystems capture and store: mangroves, salt marshes and seagrass meadows. Seagrass captures carbon as it grows and buries it in the sediment beneath the meadow, where it can stay locked away for centuries. Seagrass covers only a small part of the sea floor, yet it accounts for about a tenth of the carbon buried in the ocean each year. And The Bahamas has the largest seagrass ecosystem known: between 66,000 and 92,000 square kilometres on the Bahama Banks. When a meadow is damaged, its carbon can go back into the atmosphere. When it is protected, the carbon kept out of the air can be issued as credits, one credit for each tonne of carbon dioxide. That is a blue carbon credit."
+    },
+    {
       "id": "system",
       "kind": "chain",
       "stage": 1,

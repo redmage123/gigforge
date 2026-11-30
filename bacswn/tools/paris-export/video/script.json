@@ -20,8 +20,21 @@
    ]
   },
   {
-   "id": "system",
+   "id": "bluecarbon",
    "slide": 1,
+   "lines": [
+    "First, a word on blue carbon.",
+    "Blue carbon is the carbon that coastal ecosystems capture and store: mangroves, salt marshes and seagrass meadows.",
+    "Seagrass captures carbon as it grows, and buries it in the sediment beneath the meadow, where it can stay locked away for centuries.",
+    "Seagrass covers only a small part of the sea floor, yet it accounts for about a tenth of the carbon buried in the ocean each year.",
+    "The Bahamas has the largest seagrass ecosystem known: between 66,000 and 92,000 square kilometres on the Bahama Banks.",
+    "When a meadow is damaged, its carbon can return to the atmosphere.",
+    "When it is protected, the carbon kept out of the air can be issued as credits: one credit for each tonne of carbon dioxide. That is a blue carbon credit."
+   ]
+  },
+  {
+   "id": "system",
+   "slide": 2,
    "lines": [
     "Start with what exists today.",
     "First, the law: the Climate Change and Carbon Market Initiatives Act of 2022 sets up a national emissions registry, and puts credit trading under the Securities Commission.",
@@ -33,7 +46,7 @@
   },
   {
    "id": "problems",
-   "slide": 2,
+   "slide": 3,
    "lines": [
     "But the pieces don't connect, and each break matches one of three themes.",
     "One: the signature, which holds back CORSIA supply.",
@@ -51,7 +64,7 @@
   },
   {
    "id": "solution",
-   "slide": 3,
+   "slide": 4,
    "lines": [
     "The answer is to give the state its own evidence.",
     "SkyWatch Bahamas would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits, theme by theme.",
@@ -66,7 +79,7 @@
   },
   {
    "id": "demo-1",
-   "slide": 4,
+   "slide": 5,
    "lines": [
     "Here is the CORSIA oversight register: a working demonstration, with fictional data.",
     "In the talk, a letter of authorisation is dropped in: SkyWatch reads it, fills in the record, and the system checks it against the national registry. A person still decides.",
@@ -102,7 +115,7 @@
   },
   {
    "id": "demo-2",
-   "slide": 5,
+   "slide": 6,
    "lines": [
     "The third theme is the weather: how much hurricane risk a blue-carbon project really carries."
    ],
@@ -116,7 +129,7 @@
   },
   {
    "id": "recap",
-   "slide": 6,
+   "slide": 7,
    "lines": [
     "To recap. The Bahamas has the law, the registry, the carbon and the buyers.",
     "Three things stand in the way, one for each theme.",
@@ -128,7 +141,7 @@
   },
   {
    "id": "questions",
-   "slide": 7,
+   "slide": 8,
    "lines": [
     "Thank you for watching.",
     "Scan the code on screen to open these slides and the live demos on your phone, or download the slides as a PDF."

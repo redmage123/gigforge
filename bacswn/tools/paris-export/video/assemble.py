@@ -34,7 +34,7 @@ assert len(flat) == len(tl["lines"]), (len(flat), len(tl["lines"]))
 src = [{"t": t["t"], "text": l["text"], "file": l["file"], "dur": wav_len(l["file"])} for t, l in zip(tl["lines"], flat)]
 ev = {e["event"].split(":")[0]: e["t"] for e in tl["events"]}
 T2 = next(e["t"] for e in tl["events"] if e["event"].startswith("slide 2 of"))
-d1 = next(e["t"] for e in tl["events"] if e["event"].startswith("slide 5 of"))
+d1 = next(e["t"] for e in tl["events"] if ": Demo: signed" in e["event"])          # the first demo slide, wherever it is in the deck
 first = next(k for k, l in enumerate(src) if l["t"] > d1)
 A = round(src[first + 1]["t"] - 0.1, 3); Bt = ev["tour opened"]; raw_length = tl["length"]
 R = tl.get("dropped_opening", 0)       # seconds the capture held slide 1 for an opening line since removed

@@ -138,7 +138,7 @@ CAPTIONS = {
     "demo-1": "Live demo: a letter of authorisation read by AI and checked against the national registry; then the register catches a double claim and unauthorised units. A person still decides.",
     "demo-2": "Live demo: Hurricane Dorian (NOAA best track) replayed over illustrative blue-carbon projects — 0 to 35 hours of hurricane-force winds, so buffers can follow the real risk.",
     "recap": "The signature, trust and the weather: each problem, and how we solve it. Together they make Caribbean blue carbon bankable.",
-    "questions": "Questions. Explore the demos on your phone with the QR code.",
+    "questions": "Questions. The QR code opens these slides and the demos on your phone.",
 }
 SOURCES = [
     "Government of The Bahamas, Climate Change and Carbon Market Initiatives Act 2022; National Emissions Registry.",
@@ -192,7 +192,7 @@ def handout(out_path, demo_source):
     cv.setFont("Sans-Bold", 15); cv.setFillColor(INK)
     cv.drawString(tx, PH - 22 * mm, "Explore the demos")
     cv.setFont("Sans-Bold", 10)
-    cv.drawString(tx, PH - 28 * mm, "http://" + DECK["joinUrl"])
+    cv.drawString(tx, PH - 28 * mm, "https://" + DECK["joinUrl"])
     cv.setFont("Sans", 10)
     cv.drawString(tx, PH - 33 * mm, "The credit journey, checking a claim and the Dorian replay, on your phone.")
     y = PH - 52 * mm
@@ -274,7 +274,7 @@ def speaker_notes(out_path):
 # ── how to drive it: shared by the speaker notes and the one-page guide ─────────
 
 DRIVE = [
-    ("1. Open it", "On the laptop, log in at http://78.47.104.139:8088 with the login you were given. On the Command Center, "
+    ("1. Open it", "On the laptop, log in at https://pcc.ai-elevate.ai with the login you were given. On the Command Center, "
                    "press the blue “Presentation” button at the top."),
     ("2. Start", "Click the blue “Start the presentation” button at the bottom of the screen. The deck goes full screen and runs by itself from "
                  "slide 1. You don't need to touch anything to move on."),
@@ -299,7 +299,7 @@ DRIVE = [
     ("Backup: PowerPoint", "If the internet fails, open Paris_From_Bottleneck_to_Bankable_laptop.pptx and start the slide show "
                            "from the beginning. It runs by itself the same way (15 seconds a slide, looping until Esc), the arrows bottom right "
                            "move between slides, and the demo slides play the first part of the recordings of the demos. The blue buttons under each recording open the live "
-                           "demo itself in the browser (log in at http://78.47.104.139:8088 on the laptop beforehand)."),
+                           "demo itself in the browser (log in at https://pcc.ai-elevate.ai on the laptop beforehand)."),
 ]
 
 

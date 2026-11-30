@@ -178,6 +178,28 @@ function ProtectedRoute({ children }) {
   return token ? children : <Navigate to="/login" replace />
 }
 
+/**
+ * The Paris deck, open to anyone: a visitor without a session (the audience, from the QR code)
+ * is signed in as the shared guest at once, so the slides and their live demos work without a
+ * login page. A signed-in user (the presenter) keeps their own session. If the server offers no
+ * guest sign-in, this falls back to the login page.
+ */
+function GuestOrSignedIn({ children }) {
+  const { token, login } = useAuth()
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (token) return undefined
+    let alive = true
+    api.guest()
+      .then(data => { if (alive) { localStorage.setItem('token', data.token); login(data.token, data) } })
+      .catch(() => { if (alive) setFailed(true) })
+    return () => { alive = false }
+  }, [token])                                                      // eslint-disable-line react-hooks/exhaustive-deps
+  if (token) return children
+  if (failed) return <Navigate to="/login" replace />
+  return <div className="loading-spinner" aria-busy="true"><div className="spinner" /></div>
+}
+
 /** Root component: session and theme state, providers, and the route table. */
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('token'))
@@ -237,8 +259,8 @@ export default function App() {
             <Route path="/login" element={<Login />} />
             {/* Unbranded presentation view, outside the app layout */}
             <Route path="/present/coastal-permanence" element={<ProtectedRoute><CoastalPermanence /></ProtectedRoute>} />
-            {/* Paris talk: presenter deck (login) and the audience phone page (public, no account) */}
-            <Route path="/present/paris" element={<ProtectedRoute><PresentParis /></ProtectedRoute>} />
+            {/* Paris talk: the deck (open to all: visitors become the guest) and the audience phone page (public) */}
+            <Route path="/present/paris" element={<GuestOrSignedIn><PresentParis /></GuestOrSignedIn>} />
             <Route path="/live" element={<Live />} />
             <Route path="/" element={<ProtectedRoute><Layout /></ProtectedRoute>}>
               {/* Home is the presentation's title slide (start, or the self-guided interactive demo). */}

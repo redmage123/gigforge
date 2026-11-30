@@ -306,7 +306,7 @@ function QuestionsSlide({ slide }) {
       {deck.contact && <p className="pd-q-web"><Globe aria-hidden="true" className="pd-ic-inline" strokeWidth={2.25}><title>Website</title></Globe>{deck.contact}</p>}
       <figure className="pd-revisit pd-q-qr">
         <img src={qrUrl} alt={`QR code: ${deck.joinUrl}`} />
-        <figcaption><Smartphone aria-hidden="true" className="pd-ic-inline" strokeWidth={2.25}><title>On your phone</title></Smartphone>Try the demos on your phone</figcaption>
+        <figcaption><Smartphone aria-hidden="true" className="pd-ic-inline" strokeWidth={2.25}><title>On your phone</title></Smartphone>Slides &amp; demos on your phone</figcaption>
       </figure>
     </>
   )

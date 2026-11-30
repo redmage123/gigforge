@@ -13,7 +13,7 @@ from pathlib import Path
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 DECK = json.loads((ASSETS / "paris-deck.json").read_text())
-DEMO_BASE = "http://" + DECK["joinUrl"].rsplit("/", 1)[0]   # the live deck's server: demos open from here
+DEMO_BASE = "https://" + DECK["joinUrl"].split("/", 1)[0]   # the live deck's server: demos open from here
 
 W, H = 1920, 1080
 C = {  # the web deck's palette
@@ -337,7 +337,7 @@ def questions_slide(s):
             El("group", label="QR code to the phone demos", anim=Anim("fade", 1200, 600), children=[
                 El("rect", 1300, 300, 400, 400, radius=20, fill="ffffff"),
                 El("image", 1318, 318, 364, 364, name=str(ASSETS / "qr-live.png"), label=f"QR code: {DECK['joinUrl']}"),
-                text(1240, 724, 520, 50, "Try the demos on your phone", 34, "gold", True)])]
+                text(1240, 724, 520, 50, "Slides & demos on your phone", 34, "gold", True)])]
 
 
 class _with:

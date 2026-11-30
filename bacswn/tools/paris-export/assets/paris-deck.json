@@ -130,7 +130,7 @@
         {
           "icon": "FileCheck2",
           "label": "Authorise in minutes",
-          "detail": "AI reads and checks each letter; a person decides",
+          "detail": "SkyWatch reads and checks each letter; a person decides",
           "theme": "Unlocking CORSIA supply"
         },
         {
@@ -151,7 +151,7 @@
           "detail": "Buffers sized to real risk: credits investors can fund"
         }
       ],
-      "notes": "Here is how we propose to solve it. Our solution is to give the state its own evidence. BACSWN would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits, theme by theme. One, authorise in minutes, to unlock CORSIA supply: AI would read a letter of authorisation, fill in the record and check it against the national registry, so the state can sign knowing the numbers hold up. A person still decides. Two, check every claim, to strengthen market integrity: we would compare each airline's report with the flights the network observes in Bahamian airspace, and every unit with the registry and the letter. Three, measure every storm, for Caribbean blue carbon investment: a dense, hardened network of stations would keep measuring wind and surge at each project site right through a hurricane, so investors see measured risk instead of guesses. And the result: bankable credits, with buffers sized to real risk, that airlines can use and investors can fund. Let me show you a working demonstration.",
+      "notes": "Here is how we propose to solve it. Our solution is to give the state its own evidence. BACSWN would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits, theme by theme. One, authorise in minutes, to unlock CORSIA supply: SkyWatch would read a letter of authorisation, fill in the record and check it against the national registry, so the state can sign knowing the numbers hold up. A person still decides. Two, check every claim, to strengthen market integrity: we would compare each airline's report with the flights the network observes in Bahamian airspace, and every unit with the registry and the letter. Three, measure every storm, for Caribbean blue carbon investment: a dense, hardened network of stations would keep measuring wind and surge at each project site right through a hurricane, so investors see measured risk instead of guesses. And the result: bankable credits, with buffers sized to real risk, that airlines can use and investors can fund. Let me show you a working demonstration.",
       "sub": "Proposed: weather and airspace data, turned into evidence the state can use"
     },
     {
@@ -164,7 +164,7 @@
         {
           "icon": "FileSignature",
           "label": "Read a letter",
-          "detail": "AI fills the record from the letter",
+          "detail": "SkyWatch fills the record from the letter",
           "demo": {
             "path": "/corsia-oversight",
             "label": "Read a letter of authorisation"
@@ -187,7 +187,7 @@
           "theme": "Strengthening market integrity"
         }
       ],
-      "notes": "This is our oversight register: a working demonstration, with fictional data. Press the first demo button. I drop in a letter of authorisation; AI reads it and fills in the record, then the system checks it against the national registry: CORSIA use, vintages, quantity and the corresponding adjustment. A person still decides. A small state could do in minutes what takes months. Now the second demo: the register compares each airline's verified report with flights observed in Bahamian airspace (simulated in this demonstration), and every claimed unit with the registry. Here it catches a double claim, serial numbers already used by another airline, and units that were never authorised for CORSIA. Ask it to explain any finding. That's independent verification a regulator could actually run."
+      "notes": "This is our oversight register: a working demonstration, with fictional data. Press the first demo button. I drop in a letter of authorisation; SkyWatch reads it and fills in the record, then the system checks it against the national registry: CORSIA use, vintages, quantity and the corresponding adjustment. A person still decides. A small state could do in minutes what takes months. Now the second demo: the register compares each airline's verified report with flights observed in Bahamian airspace (simulated in this demonstration), and every claimed unit with the registry. Here it catches a double claim, serial numbers already used by another airline, and units that were never authorised for CORSIA. Ask it to explain any finding. That's independent verification a regulator could actually run."
     },
     {
       "id": "demo-2",

@@ -21,4 +21,6 @@ proposal ("would"), not as a deployed system. `script.json` holds spoken forms f
 badly ("Strachan" as "Strawn", "CORSIA"). "Bahamas" gets special care (no stress on "Ba", and not
 "bih-hamas"): `synth_k.py` tries several phoneme spellings per sentence, keeps the first that `hear.py`
 (a phoneme recogniser) hears right, and turns that syllable down until it is quieter than the stressed one.
+Numbered lines ("One: …", "Two: …") get a 0.4 s pause after the number (`gaps.py`), so "Two: trust" is not
+heard as "to trust". SkyWatch, not "AI", is named as doing the work.
 `python verify.py W video.mp4` checks the result: speech against captions, and how "Bahamas" is said.

@@ -3,7 +3,7 @@ import json, re, sys
 from pathlib import Path
 import numpy as np, soundfile as sf
 from kokoro import KPipeline
-import hear
+import gaps, hear
 S = Path(sys.argv[1]); T = S / "tts"; RATE = 24000
 sc = json.loads((T / "script.json").read_text())
 pipe = KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
@@ -57,6 +57,13 @@ def synth(line, name=None):
               f"{'  ** still heard wrong **' if wrong else ''} | {text[:42]}", flush=True)
     else:
         audio = speak(say)
+    if re.match(r"(One|Two|Three): ", text) and sc.get("pause_after_number"):
+        # a clear pause after the number, so "Two: trust" is not heard as "to trust"
+        g = gaps.first_gap(audio, RATE); want = int(sc["pause_after_number"] * RATE)
+        if g and g[1] - g[0] < want:
+            mid = (g[0] + g[1]) // 2
+            audio = np.concatenate([audio[:mid], np.zeros(want - (g[1] - g[0]), audio.dtype), audio[mid:]])
+            print(f"  pause after {text.split(':')[0]!r}: {1000 * (g[1] - g[0]) / RATE:.0f} -> {1000 * want / RATE:.0f} ms", flush=True)
     sf.write(str(f), audio, RATE, subtype="PCM_16")
     return {"text": text, "say": say, "file": str(f), "dur": round(len(audio) / RATE, 3)}
 

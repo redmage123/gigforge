@@ -56,7 +56,7 @@
     "The answer is to give the state its own evidence.",
     "SkyWatch Bahamas would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits, theme by theme.",
     "One: authorise in minutes, to unlock CORSIA supply.",
-    "AI would read a letter of authorisation, fill in the record and check it against the national registry, so the state can sign knowing the numbers hold up. A person still decides.",
+    "SkyWatch would read a letter of authorisation, fill in the record and check it against the national registry, so the state can sign knowing the numbers hold up. A person still decides.",
     "Two: check every claim, to strengthen market integrity.",
     "Each airline's report would be compared with the flights the network observes in Bahamian airspace, and every unit with the registry and the letter.",
     "Three: measure every storm, for Caribbean blue carbon investment.",
@@ -69,7 +69,7 @@
    "slide": 4,
    "lines": [
     "Here is the CORSIA oversight register: a working demonstration, with fictional data.",
-    "In the talk, a letter of authorisation is dropped in: AI reads it, fills in the record, and the system checks it against the national registry. A person still decides.",
+    "In the talk, a letter of authorisation is dropped in: SkyWatch reads it, fills in the record, and the system checks it against the national registry. A person still decides.",
     "This guided tour shows how the register works."
    ],
    "story": [
@@ -86,13 +86,13 @@
      "Every cancelled unit is a claim, with its registry, serial numbers and vintage, and a live check against the national registry."
     ],
     [
-     "Problems are flagged automatically: double claims, units never authorised for CORSIA, missing adjustments and unusual figures. AI can explain any finding on request."
+     "Problems are flagged automatically: double claims, units never authorised for CORSIA, missing adjustments and unusual figures. SkyWatch can explain any finding on request."
     ],
     [
      "Registry statements and letters of authorisation are checked against every claim, so each unit is counted once."
     ],
     [
-     "And a person decides. Reviewers verify, reject or reopen each claim, helped by an AI brief, and every decision is kept permanently."
+     "And a person decides. Reviewers verify, reject or reopen each claim, helped by a SkyWatch brief, and every decision is kept permanently."
     ],
     [
      "Finally, the state exports its claim lists and its report to the registry and to ICAO in one click.",
@@ -104,7 +104,7 @@
    "id": "demo-2",
    "slide": 5,
    "lines": [
-    "And the weather."
+    "The third theme is the weather: how much hurricane risk a blue-carbon project really carries."
    ],
    "replay": [
     "This is Hurricane Dorian: the real NOAA track, replayed hour by hour over four illustrative blue-carbon projects.",
@@ -179,5 +179,6 @@
   ],
   "target_db": -2.0,
   "max_cut_db": 8.0
- }
+ },
+ "pause_after_number": 0.4
 }

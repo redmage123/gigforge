@@ -95,15 +95,17 @@ with wave.open(str(V / "narration.wav"), "wb") as w:
     w.writeframes((np.clip(track, -1, 1) * 32767).astype(np.int16).tobytes())
 
 
-# 3. captions: each line in chunks of at most ~80 characters, timed in proportion to their length
+# 3. captions: each line in parts of at most ~80 characters, of even length (no one-word leftovers), timed in
+#    proportion to their length
 def chunks(text, limit=80):
-    out, cur = [], ""
-    for word in text.split():
-        if cur and len(cur) + 1 + len(word) > limit:
-            out.append(cur); cur = word
-        else:
-            cur = f"{cur} {word}".strip()
-    return out + [cur]
+    words = text.split(); n = -(-len(text) // limit)                 # number of parts
+    out = []
+    for k in range(n, 0, -1):                                        # fill each part up to an even share of what is left
+        share = len(" ".join(words)) / k; cur = []
+        while words and (not cur or k == 1 or len(" ".join(cur + [words[0]])) <= max(share, 1) + 6):
+            cur.append(words.pop(0))
+        out.append(" ".join(cur))
+    return [c for c in out if c]
 
 
 def stamp(t):

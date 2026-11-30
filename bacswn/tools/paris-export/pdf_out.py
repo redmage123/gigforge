@@ -245,7 +245,7 @@ def speaker_notes(out_path):
     rows = [[Paragraph(h, st["cellb"]) for h in ("#", "Slide", "Part", "Starts", "Min")]]
     t, blocks = 0.0, []
     cues = {"intro": "Click “Start the presentation” at the bottom of the screen: the deck goes full screen and runs by itself.",
-            "questions": "This slide stays up until you move on."}
+            "questions": "After 15 seconds the show starts again from slide 1; press P to keep this slide up for questions."}
     for i, s in enumerate(DECK["slides"], 1):
         start = f"{int(t)}:{int(round((t % 1) * 60)):02d}"
         act = agenda[s["stage"] - 1] if s.get("stage") else ("Opening" if s["kind"] in ("title", "intro") else "Close")
@@ -254,8 +254,8 @@ def speaker_notes(out_path):
         cue = cues.get(s["id"])
         if s["kind"] == "demo":
             cue = ("Live demo, on the slide itself: click and use it in the panel on the right. “Live demo” under a step "
-                   "switches demos; the square button above the panel opens it full screen, and “Open in new tab” opens it in its own browser tab. This slide waits for you: press → "
-                   "when you're done (move the mouse off the demo first). In the PowerPoint backup the recording plays here.")
+                   "switches demos; the square button above the panel opens it full screen, and “Open in new tab” opens it in its own browser tab. Opening the demo pauses the show; "
+                   "otherwise the slide moves on after 15 seconds, so press P first to stay on it (move the mouse off the demo before using the clicker). In the PowerPoint backup the recording plays here.")
         length = f"about {s['minutes']:g} min" if s["minutes"] else "as long as the questions last"
         block = [Paragraph(xesc(f"{i}. {s['headline']}"), st["h3"]),
                  Paragraph(xesc(f"{act} · starts at {start} · {length}"), st["when"])]
@@ -278,26 +278,27 @@ DRIVE = [
                    "press the blue “Presentation” button at the top."),
     ("2. Start", "Click the blue “Start the presentation” button at the bottom of the screen. The deck goes full screen and runs by itself from "
                  "slide 1. You don't need to touch anything to move on."),
-    ("3. Just talk", "Speak from your notes at a normal pace. Each slide's icons and arrows are all on screen within a few seconds, and each "
-                     "slide moves on when you've finished it (except the two demo slides, which wait for you)."),
+    ("3. It runs by itself", "Each slide's icons and arrows are all on screen within a few seconds, and every slide moves on after "
+                            "15 seconds. After the last slide it starts again from slide 1, so it can loop unattended."),
     ("4. Ahead of the slides?", "Press → on the clicker or keyboard (or the → button bottom right). It brings in the next "
                                 "point now, or the next slide once every point is showing."),
-    ("5. Need more time?", "Press P, or the middle round button bottom right, to pause; a question from the floor, a sip of "
-                           "water. Press it again to carry on. The thin bar on that button shows the slide's time."),
+    ("5. Play / pause", "Press P, or the large round play/pause button bottom right, to hold a slide while you talk about it "
+                       "or take a question. Press it again to carry on. The thin bar on that button shows the slide's 15 seconds."),
     ("6. Live demos (slides 5 and 6)", "The demo is live on the slide itself, on the right: click and use it right there. "
                                        "“Live demo” under a step switches the panel to that demo; the square button above the "
                                        "panel opens it full screen (the round ← at its top right comes back, and the show carries "
-                                       "on by itself). Demo slides wait for you: press → when you're done. If you clicked inside "
-                                       "the demo, move the mouse off it before using the clicker."),
-    ("7. Questions", "The last slide stays up until you finish. Its QR code lets the audience try the demos on their phones."),
+                                       "on by itself). Opening a demo pauses the show; to stay on a demo slide without opening it, press P. If you clicked "
+                                       "inside the demo, move the mouse off it before using the clicker."),
+    ("7. Questions", "Press P on the last slide to keep it up for questions; otherwise the show loops back to slide 1. Its QR "
+                  "code lets the audience try the demos on their phones."),
     ("Went too far?", "Press ← (or the ← button bottom right) to go back a slide; it shows complete."),
     ("Left full screen?", "Press F, or the small square button that appears at the bottom left when you move the mouse there."),
     ("Page reloaded?", "It reopens on the same slide. Click the play arrow again to carry on."),
     ("Your notes on screen", "N shows or hides the notes for the current slide, on the laptop screen (the audience sees them "
                              "too if the screen is mirrored, so use it only for rehearsal)."),
     ("Backup: PowerPoint", "If the internet fails, open Paris_From_Bottleneck_to_Bankable_laptop.pptx and start the slide show "
-                           "from the beginning. It runs by itself the same way, the arrows bottom right move between slides, "
-                           "and the demo slides play recordings of the demos. The blue buttons under each recording open the live "
+                           "from the beginning. It runs by itself the same way (15 seconds a slide, looping until Esc), the arrows bottom right "
+                           "move between slides, and the demo slides play the first part of the recordings of the demos. The blue buttons under each recording open the live "
                            "demo itself in the browser (log in at http://78.47.104.139:8088 on the laptop beforehand)."),
 ]
 

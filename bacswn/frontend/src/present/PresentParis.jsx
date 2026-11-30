@@ -8,8 +8,9 @@
  * Why: the talk is told with pictures and motion; the words live in the speaker notes.
  * How: slide content comes from paris-deck.json (shared with the PPTX/PDF exporter). Each
  * slide is drawn on a fixed 1920x1080 stage scaled to the screen. The show runs by itself:
- * a slide's points come in quickly one after another, it stays up for its `minutes`, then it moves on. The
- * clicker or → brings the next point in early (or the next slide when all are shown);
+ * a slide's points come in quickly one after another, it stays up for SLIDE_SECONDS, then it moves on;
+ * after the last slide it starts again from the first (a loop). Play/pause is the round button bottom
+ * right (or P). The clicker or → brings the next point in early (or the next slide when all are shown);
  * ← goes back. A start screen enters full screen. Opening a live demo pauses the timer;
  * closing it resumes the show by itself.
  * Keys: → / Space / PageDown next, ← / PageUp back, P pause, N notes, F full screen,
@@ -34,6 +35,8 @@ const PARAMS = new URLSearchParams(window.location.search)
 const STATIC = PARAMS.get('static') === '1'
 /** Self-guided (the public demo): points build by themselves, but each slide waits for →. */
 const SELF = PARAMS.get('self') === '1'
+/** Every slide is up this long when the show plays by itself; then the next (after the last, the first). */
+const SLIDE_SECONDS = 15
 const START = Math.max(0, Math.min(deck.slides.length - 1, Number(PARAMS.get('slide') || window.location.hash.slice(1) || 0) || 0))
 const STAGE_W = 1920
 const STAGE_H = 1080
@@ -336,8 +339,8 @@ export default function PresentParis() {
   const slide = deck.slides[index]
   const schedule = useMemo(() => scheduleOf(slide), [slide])
   const total = schedule.length
-  // 0: the slide waits for the presenter (questions, and live demos, which take as long as they take)
-  const duration = SELF || slide.kind === 'demo' ? 0 : (slide.minutes || 0) * 60
+  // 0: the slide waits for the presenter (the self-guided public demo)
+  const duration = SELF ? 0 : SLIDE_SECONDS
   const last = deck.slides.length - 1
 
   /** Show slide i; `complete` shows every point at once (going back). */
@@ -354,8 +357,8 @@ export default function PresentParis() {
   /** Next: bring in the next point early, or move on when all are shown. */
   const forward = useCallback(() => {
     if (step < total - 1) { const s = step + 1; setStep(s); setElapsed(e => Math.max(e, schedule[s])) }
-    else go(index + 1)
-  }, [step, total, schedule, go, index])
+    else go(index < last ? index + 1 : 0)
+  }, [last, step, total, schedule, go, index])
 
   const fullScreen = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen?.()
@@ -388,7 +391,7 @@ export default function PresentParis() {
     while (s + 1 < total && elapsed >= schedule[s + 1]) s += 1
     if (step < 0 && elapsed >= schedule[0]) s = Math.max(s, 0)
     if (s !== step) setStep(s)
-    if (playing && duration > 0 && elapsed >= duration && index < last) go(index + 1)
+    if (playing && duration > 0 && elapsed >= duration) go(index < last ? index + 1 : 0)   // loops
   }, [elapsed, step, total, schedule, playing, duration, index, last, go, started])
 
   useEffect(() => {
@@ -429,7 +432,7 @@ export default function PresentParis() {
               {playing ? <Pause aria-hidden="true" strokeWidth={2.5}><title>Pause</title></Pause> : <Play aria-hidden="true" strokeWidth={2.5}><title>Play</title></Play>}
               <span className="timer" style={{ width: `${progress}%` }} aria-hidden="true" />
             </button>
-            <button type="button" onClick={forward} disabled={index === last && step >= total - 1} aria-label="Next">
+            <button type="button" onClick={forward} aria-label="Next">
               <ArrowRight aria-hidden="true" strokeWidth={2.5}><title>Next</title></ArrowRight>
             </button>
           </nav>

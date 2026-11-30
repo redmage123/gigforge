@@ -4,7 +4,8 @@ Every element becomes a real shape (text, circles, arrows, icons as pictures). E
 effects are written as PowerPoint timing XML that starts by itself when the slide opens,
 so each point's icon and the arrow to the next appear on the web deck's schedule. Every
 slide has back and next arrow buttons at the bottom right, and advances by itself after
-its speaking time; the demo slides play the recordings of the live demos.
+SLIDE_MS (as the web deck); the show loops until Esc. The demo slides play the recordings
+of the live demos (for as much of them as fits in a slide's time).
 """
 import re
 import subprocess
@@ -17,6 +18,7 @@ from pptx import Presentation
 from pptx.dml.color import RGBColor
 from pptx.enum.shapes import MSO_CONNECTOR, MSO_SHAPE
 from pptx.enum.text import MSO_ANCHOR, MSO_AUTO_SIZE, PP_ALIGN
+from pptx.opc.constants import RELATIONSHIP_TYPE as RT
 from pptx.oxml.ns import qn
 from pptx.util import Emu, Pt
 
@@ -219,6 +221,19 @@ def timing_xml(animated, videos=()):
             f'{media}</p:childTnLst></p:cTn></p:par></p:tnLst></p:timing>')
 
 
+SLIDE_MS = 15000      # each slide's time on screen, as the web deck's SLIDE_SECONDS
+
+
+def _loop(prs):
+    """Slide show settings: loop continuously until Esc, using the slides' timings."""
+    props = prs.part.part_related_by(RT.PRES_PROPS)
+    xml = props.blob.decode("utf-8")
+    show = '<p:showPr loop="1" showNarration="1"><p:present/><p:sldAll/></p:showPr>'
+    xml = re.sub(r"<p:showPr\b.*?(</p:showPr>|/>)", "", xml, flags=re.S)
+    xml = xml.replace("<p:extLst>", show + "<p:extLst>", 1) if "<p:extLst>" in xml else xml.replace("</p:presentationPr>", show + "</p:presentationPr>")
+    props._blob = xml.encode("utf-8")
+
+
 def _finish(slide, timing, advance_ms):
     root = slide._element
     for t in root.findall(qn("p:timing")):
@@ -309,16 +324,14 @@ def build(out_path, demo_source):
                 playing.append((sh.shape_id, el.anim.at if el.anim else 0, int(videos[s["id"]][2] * 1000)))
         nav = _nav(sl)
         sl.notes_slide.notes_text_frame.text = f"{s['notes']}\n\n{CONTROLS}"
-        speak = s["minutes"] * 60000
-        if playing:                              # a demo slide stays up until its recording has played
-            speak = max(speak, playing[0][1] + playing[0][2] + 3000)
-        _finish(sl, timing_xml(animated, playing), speak if n < len(show) - 1 else None)
+        _finish(sl, timing_xml(animated, playing), SLIDE_MS)   # every slide, the last too: the show loops
         made.append((sl, nav))
     for n, (sl, (back, nxt)) in enumerate(made):
         for sh in back if n > 0 else ():
             sh.click_action.target_slide = made[n - 1][0]
-        for sh in nxt if n < len(made) - 1 else ():
-            sh.click_action.target_slide = made[n + 1][0]
+        for sh in nxt:                           # the last slide's → goes back to the first (the show loops)
+            sh.click_action.target_slide = made[(n + 1) % len(made)][0]
+    _loop(prs)
     prs.core_properties.title = DECK["title"]
     prs.core_properties.author = DECK["speaker"]
     prs.save(out_path)

@@ -23,7 +23,7 @@ import qrUrl from './qr-live.svg'
 import photoUrl from './michael-strachan.jpg'
 import { BAHAMAS_PATH } from './bahamas-outline'
 import {
-  ArrowLeft, ArrowRight, Ban, Download, ExternalLink, Hourglass, CloudLightning, CopyX, Database, FileCheck2, FileSignature, FileX, Globe, Landmark, Lightbulb,
+  ArrowLeft, ArrowRight, Ban, CirclePlay, Download, ExternalLink, Hourglass, CloudLightning, CopyX, Database, FileCheck2, FileSignature, FileX, Globe, Landmark, Lightbulb,
   ListChecks, MapPin, Maximize, MessageCircleQuestion, MonitorPlay, NotebookPen, Pause, Plane, Play, RadioTower, Scale,
   SearchCheck, ShieldCheck, Smartphone, TrendingUp, TriangleAlert, UserRound, Waves, Wind,
 } from 'lucide-react'
@@ -298,6 +298,12 @@ function QuestionsSlide({ slide }) {
       <div className="pd-q-icon"><MessageCircleQuestion aria-hidden="true" strokeWidth={1.5}><title>Questions</title></MessageCircleQuestion></div>
       <h2 className="pd-q">{slide.headline}</h2>
       <p className="pd-q-who">{p.name} · {p.role}, {p.org}</p>
+      {deck.video && (
+        <a className="pd-q-dl pd-q-video" href={deck.video.path} target="_blank" rel="noopener noreferrer"
+          aria-label={`${deck.video.label} (opens in a new tab)`}>
+          <CirclePlay aria-hidden="true" focusable="false" strokeWidth={2.25}><title>Video</title></CirclePlay>{deck.video.label}
+        </a>
+      )}
       {deck.download && (
         <a className="pd-q-dl" href={deck.download.path} download>
           <Download aria-hidden="true" focusable="false" strokeWidth={2.25}><title>Download</title></Download>{deck.download.label}

@@ -9,7 +9,7 @@
  * the page makes no requests of its own.
  */
 import { useState } from 'react'
-import { CircleCheckBig, CloudLightning, Download, Route } from 'lucide-react'
+import { CircleCheckBig, CloudLightning, CirclePlay, Download, Route } from 'lucide-react'
 import deck from './paris-deck.json'
 import { ClaimCheck, DorianReplay, Journey, NOTE } from './Companion'
 import '@fontsource-variable/inter'
@@ -29,6 +29,11 @@ export default function Live() {
     <main className="lv">
       <h1>{deck.title}</h1>
       <p className="dim">{deck.speaker}</p>
+      {deck.video && (
+        <a className="lv-dl" href={deck.video.path}>
+          <CirclePlay aria-hidden="true" focusable="false"><title>Video</title></CirclePlay>{deck.video.label}
+        </a>
+      )}
       {deck.download && (
         <a className="lv-dl" href={deck.download.path} download>
           <Download aria-hidden="true" focusable="false"><title>Download</title></Download>{deck.download.label}

@@ -546,4 +546,7 @@
   border-radius: 36px; border: 3px solid var(--pd-accent); background: var(--pd-card); color: var(--pd-accent); font-size: 28px; font-weight: 700;
   text-decoration: none; white-space: nowrap; animation: pd-fade .7s 1s both; }
 .pd .pd-q-dl svg { flex: none; width: 34px; height: 34px; }
+/* With a video: two buttons side by side, centred under the name (video first). */
+.pd-q-dl.pd-q-video { left: 266px; width: 380px; }
+.pd-q-video + .pd-q-dl { left: 674px; }
 .pd-q-dl:hover, .pd-q-dl:focus-visible { background: var(--pd-accent); color: #04111f; outline: 3px solid #fff; outline-offset: 3px; }

@@ -42,3 +42,7 @@ Thumbs.db
 # Logs
 *.log
 logs/
+
+# Paris talk video: the narrated video (*.mp4, ignored repo-wide) and its audio-only copy live on the
+# server and in the deliverables folder, not in git (see tools/paris-export/video/README.md)
+frontend/public/media/*.mp3

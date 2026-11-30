@@ -84,7 +84,7 @@ _LUCIDE = {"FileSignature": "file-signature", "ClipboardCheck": "clipboard-check
            "BadgeCheck": "badge-check", "CopyX": "copy-x", "MapPin": "map-pin", "ShieldCheck": "shield-check",
            "TrendingUp": "trending-up", "FileCheck2": "file-check-2", "SearchCheck": "search-check", "FileX": "file-x",
            "CloudLightning": "cloud-lightning", "TriangleAlert": "triangle-alert", "ListChecks": "list-checks",
-           "MonitorPlay": "monitor-play", "UserRound": "user-round", "MessageCircleQuestion": "message-circle-question"}
+           "MonitorPlay": "monitor-play", "UserRound": "user-round", "MessageCircleQuestion": "message-circle-question", "CirclePlay": "circle-play"}
 
 
 def lucide(name):
@@ -321,6 +321,26 @@ def recap_slide(s):
     return els
 
 
+def _question_buttons():
+    """Under the name: "Watch the video" and "Download the slides", side by side when both exist (as on the web)."""
+    video, dl = DECK.get("video"), DECK.get("download")
+    x = 674 if video else 470
+    out = []
+    if video:
+        out.append(El("group", label=f"{video['label']} ({DEMO_BASE}{video['path']})", link=DEMO_BASE + video["path"],
+                      anim=Anim("fade", 1000, 700), children=[
+            El("rect", 266, 860, 380, 72, radius=36, fill=col("card"), stroke=col("accent"), sw=3),
+            icon("CirclePlay", 342, 896, 34, "accent", 2.25),
+            text(373, 860, 260, 72, video["label"], 28, "accent", True, "l")]))
+    if dl:
+        out.append(El("group", label=f"{dl['label']} ({DEMO_BASE}{dl['path']})", link=DEMO_BASE + dl["path"],
+                      anim=Anim("fade", 1000, 700), children=[
+            El("rect", x, 860, 500, 72, radius=36, fill=col("card"), stroke=col("accent"), sw=3),
+            icon("Download", x + 65, 896, 34, "accent", 2.25),
+            text(x + 96, 860, 390, 72, dl["label"], 28, "accent", True, "l")]))
+    return out
+
+
 def questions_slide(s):
     p = DECK["presenter"]
     # The question on the left, a large QR code to the phone demos on the right (as on the web deck).
@@ -329,11 +349,7 @@ def questions_slide(s):
             text(0, 500, 1440, 150, s["headline"], 130, bold=True, anim=Anim("rise", 300, 700)),
             text(0, 690, 1440, 50, f"{p['name']} · {p['role']}, {p['org']}", 40, "dim", anim=Anim("fade", 600, 700)),
             text(0, 760, 1440, 50, DECK.get("contact", ""), 40, "accent", True, anim=Anim("fade", 800, 700)),
-            *([El("group", label=f"{DECK['download']['label']} ({DEMO_BASE}{DECK['download']['path']})",
-                  link=DEMO_BASE + DECK["download"]["path"], anim=Anim("fade", 1000, 700), children=[
-                El("rect", 470, 860, 500, 72, radius=36, fill=col("card"), stroke=col("accent"), sw=3),
-                icon("Download", 535, 896, 34, "accent", 2.25),
-                text(566, 860, 390, 72, DECK["download"]["label"], 28, "accent", True, "l")])] if DECK.get("download") else []),
+            *_question_buttons(),
             El("group", label="QR code to the phone demos", anim=Anim("fade", 1200, 600), children=[
                 El("rect", 1300, 300, 400, 400, radius=20, fill="ffffff"),
                 El("image", 1318, 318, 364, 364, name=str(ASSETS / "qr-live.png"), label=f"QR code: {DECK['joinUrl']}"),

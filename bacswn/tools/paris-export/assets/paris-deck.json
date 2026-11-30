@@ -7,7 +7,7 @@
     "name": "Michael Strachan",
     "role": "COO",
     "org": "BACSWN",
-    "tagline": "SkyWatch Bahamas · weather, airspace and emergency network for The Bahamas"
+    "tagline": "SkyWatch Bahamas · a proposed weather, airspace and emergency network for The Bahamas"
   },
   "agenda": [
     {
@@ -38,7 +38,7 @@
       "minutes": 0.75,
       "headline": "From bottleneck to bankable",
       "sub": "CORSIA and the Bahamas",
-      "notes": "Good morning. I'm Michael Strachan, COO of BACSWN, SkyWatch Bahamas: we run a weather, airspace and emergency network for The Bahamas. A year ago in Barcelona the question on the CORSIA panel was what airlines need. Today it's what governments can do. In the next twenty minutes I'll tell you four things: how the system works for the Bahamas today, the problems that stop it delivering, how we are solving them, and then I'll show you the solution working. At the end I'll recap, and take your questions."
+      "notes": "Good morning. I'm Michael Strachan, COO of BACSWN, SkyWatch Bahamas: our proposal for a weather, airspace and emergency network for The Bahamas. It is a proposal today; it is not deployed yet. A year ago in Barcelona the question on the CORSIA panel was what airlines need. Today it's what governments can do. In the next twenty minutes I'll tell you four things: how the system works for the Bahamas today, the problems that stop it delivering, how we propose to solve them, and then I'll show you a working demonstration. At the end I'll recap, and take your questions."
     },
     {
       "id": "system",
@@ -136,7 +136,7 @@
         {
           "icon": "SearchCheck",
           "label": "Check every claim",
-          "detail": "Each report checked against the flights we observe",
+          "detail": "Each report checked against observed flights",
           "theme": "Strengthening market integrity"
         },
         {
@@ -151,8 +151,8 @@
           "detail": "Buffers sized to real risk: credits investors can fund"
         }
       ],
-      "notes": "Here is how we solve it. Our solution is to give the state its own evidence. BACSWN already runs the weather and airspace network over The Bahamas; we turn that data into evidence the government can use to sign, check and price credits, theme by theme. One, authorise in minutes, to unlock CORSIA supply: AI reads a letter of authorisation, fills in the record and checks it against the national registry, so the state can sign knowing the numbers hold up. A person still decides. Two, check every claim, to strengthen market integrity: we compare each airline's report with the flights we actually observe in our own airspace, and every unit with the registry and the letter. Three, measure every storm, for Caribbean blue carbon investment: a dense, hardened network of stations keeps measuring wind and surge at each project site right through a hurricane, so investors see measured risk instead of guesses. And the result: bankable credits, with buffers sized to real risk, that airlines can use and investors can fund. Let me show you.",
-      "sub": "Our weather and airspace data, turned into evidence the state can use"
+      "notes": "Here is how we propose to solve it. Our solution is to give the state its own evidence. BACSWN would run a weather and airspace network over The Bahamas, and turn its data into evidence the government can use to sign, check and price credits, theme by theme. One, authorise in minutes, to unlock CORSIA supply: AI would read a letter of authorisation, fill in the record and check it against the national registry, so the state can sign knowing the numbers hold up. A person still decides. Two, check every claim, to strengthen market integrity: we would compare each airline's report with the flights the network observes in Bahamian airspace, and every unit with the registry and the letter. Three, measure every storm, for Caribbean blue carbon investment: a dense, hardened network of stations would keep measuring wind and surge at each project site right through a hurricane, so investors see measured risk instead of guesses. And the result: bankable credits, with buffers sized to real risk, that airlines can use and investors can fund. Let me show you a working demonstration.",
+      "sub": "Proposed: weather and airspace data, turned into evidence the state can use"
     },
     {
       "id": "demo-1",
@@ -187,7 +187,7 @@
           "theme": "Strengthening market integrity"
         }
       ],
-      "notes": "This is our oversight register, live. Press the first demo button. I drop in a letter of authorisation; AI reads it and fills in the record, then the system checks it against the national registry: CORSIA use, vintages, quantity and the corresponding adjustment. A person still decides. A small state can now do in minutes what takes months. Now the second demo: the register compares each airline's verified report with the flights we observed in our own airspace, and every claimed unit with the registry. Here it catches a double claim, serial numbers already used by another airline, and units that were never authorised for CORSIA. Ask it to explain any finding. That's independent verification a regulator can actually run."
+      "notes": "This is our oversight register: a working demonstration, with fictional data. Press the first demo button. I drop in a letter of authorisation; AI reads it and fills in the record, then the system checks it against the national registry: CORSIA use, vintages, quantity and the corresponding adjustment. A person still decides. A small state could do in minutes what takes months. Now the second demo: the register compares each airline's verified report with flights observed in Bahamian airspace (simulated in this demonstration), and every claimed unit with the registry. Here it catches a double claim, serial numbers already used by another airline, and units that were never authorised for CORSIA. Ask it to explain any finding. That's independent verification a regulator could actually run."
     },
     {
       "id": "demo-2",
@@ -264,14 +264,14 @@
         "icon": "TrendingUp",
         "label": "Bankable credits"
       },
-      "notes": "So, what I've told you. The Bahamas has the law, the registry, the carbon and the buyers. Three things stand in the way, one for each theme. CORSIA supply: no letter today; with the state's own data, authorised in minutes. Market integrity: claims nobody checks; now every claim checked against what we observe. Blue carbon investment: blind in storms; now measured risk at every site. Together, that turns Caribbean blue carbon from a bottleneck into bankable credits that airlines can use and investors can fund."
+      "notes": "So, what I've told you. The Bahamas has the law, the registry, the carbon and the buyers. Three things stand in the way, one for each theme. CORSIA supply: no letter today; with the state's own data, authorised in minutes. Market integrity: claims nobody checks; with SkyWatch, every claim checked against what is observed. Blue carbon investment: blind in storms; with SkyWatch, measured risk at every site. Together, that would turn Caribbean blue carbon from a bottleneck into bankable credits that airlines can use and investors can fund."
     },
     {
       "id": "questions",
       "kind": "questions",
       "minutes": 0,
       "headline": "Questions?",
-      "notes": "Thank you. I'm happy to take your questions. The code on screen opens these slides and the demos on your phone. Likely questions: 'Are these real projects?' No, the project outlines are illustrative; the storm data is NOAA's official record. 'Wind is not damage.' Agreed: loss depends on surge, species and site; exposure is the observable input a buffer should start from. 'Is the Bahamas authorising credits?' Don't speak for the government: say the state needs the data to do it with confidence."
+      "notes": "Thank you. I'm happy to take your questions. The code on screen opens these slides and the demos on your phone. Likely questions: 'Are these real projects?' No, the project outlines are illustrative; the storm data is NOAA's official record. 'Wind is not damage.' Agreed: loss depends on surge, species and site; exposure is the observable input a buffer should start from. 'Is SkyWatch running today?' No: it is a proposal, and what you saw is a working demonstration with fictional data. 'Is the Bahamas authorising credits?' Don't speak for the government: say the state needs the data to do it with confidence."
     }
   ],
   "claims": {

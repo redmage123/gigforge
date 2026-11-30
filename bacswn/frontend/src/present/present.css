@@ -426,7 +426,7 @@
 .pd-vpt .pd-demo-btn { margin-top: 14px; height: 56px; }
 .pd-title-about { top: 310px; }
 .pd-presenter { left: 140px; top: 360px; transform: none; white-space: normal; width: 900px; }
-.pd-presenter .tag { max-width: 640px; }
+.pd-presenter .tag { max-width: 780px; }
 /* Opening slide: the speaker's photo top left, name and role under it. */
 .pd-presenter { top: 280px; flex-direction: column; align-items: flex-start; gap: 36px; }
 .pd-presenter .photo { display: block; width: 320px; height: 320px; flex: none; box-sizing: border-box; border-radius: 50%;

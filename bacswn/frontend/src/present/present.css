@@ -550,3 +550,12 @@
 .pd-q-dl.pd-q-video { left: 266px; width: 380px; }
 .pd-q-video + .pd-q-dl { left: 674px; }
 .pd-q-dl:hover, .pd-q-dl:focus-visible { background: var(--pd-accent); color: #04111f; outline: 3px solid #fff; outline-offset: 3px; }
+
+/* The BACSWN logo (white, for the dark slides): large on the first and last slides, small bottom right on the others.
+   The navigation buttons sit to its left. */
+.pd-logo { position: absolute; display: block; height: auto; }
+.pd-logo.big { animation: pd-fade .8s .3s both; }
+.pd-logo.big.intro { left: 550px; top: 312px; width: 540px; }
+.pd-logo.big.q { left: 140px; top: 70px; width: 400px; }
+.pd-logo.corner { right: 48px; bottom: 36px; width: 150px; }
+.pd-nav { right: 222px; }

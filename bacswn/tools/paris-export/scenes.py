@@ -234,6 +234,18 @@ def title_slide(s):
     return els
 
 
+LOGO = ASSETS / "bacswn-logo-white.png"          # white on transparent, for the dark slides
+LOGO_ASPECT = 1221 / 579
+
+
+def logo(x, y, w, anim=None, label="BACSWN"):
+    """The BACSWN logo, `w` px wide with its top left at x, y."""
+    return El("image", x, y, w, round(w / LOGO_ASPECT), name=str(LOGO), label=label, anim=anim)
+
+
+LOGO_NAME = "BACSWN: Bahamas Aviation Climate & Severe Weather Network"
+
+
 def intro_slide(s):
     p = DECK["presenter"]
     els = [islands(), headline(s["headline"]),
@@ -244,6 +256,7 @@ def intro_slide(s):
                text(140, 636, 900, 74, p["name"], 64, bold=True, align="l"),
                text(140, 710, 900, 54, f"{p['role']}, {p['org']}", 44, "gold", True, "l"),
                text(140, 770, 780, 76, _wrap(p["tagline"], 28, 740), 28, "dim", align="l")])]
+    els.append(logo(550, 312, 540, Anim("fade", 300, 800), LOGO_NAME))            # prominent, between the speaker and the agenda
     els.append(text(140, 990, 1000, 34, DECK["event"], 26, "dim", align="l", anim=Anim("fade", 600, 800)))
     return els + column(DECK["agenda"], schedule(s), 1240, 320, 920, 44, "agenda", 440, lbl=32)
 
@@ -345,6 +358,7 @@ def questions_slide(s):
     p = DECK["presenter"]
     # The question on the left, a large QR code to the phone demos on the right (as on the web deck).
     return [islands(faint=True),
+            logo(140, 70, 400, Anim("fade", 300, 800), LOGO_NAME),                    # prominent, top left
             icon("MessageCircleQuestion", 720, 320, 260, "accent", 1.5) | _with(Anim("zoom", 0, 700)),
             text(0, 500, 1440, 150, s["headline"], 130, bold=True, anim=Anim("rise", 300, 700)),
             text(0, 690, 1440, 50, f"{p['name']} · {p['role']}, {p['org']}", 40, "dim", anim=Anim("fade", 600, 700)),
@@ -386,5 +400,7 @@ def slides(demo_videos=None):
             els = chain_slide(s)
         if s.get("stage"):
             els = rail(s["stage"]) + els
+        if k not in ("intro", "questions"):          # small, bottom right (the first and last slides show it large)
+            els = els + [logo(1722, 973, 150)]
         out.append((s, els))
     return out

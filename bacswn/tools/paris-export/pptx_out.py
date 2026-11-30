@@ -287,10 +287,10 @@ def demo_media(source_pptx, workdir):
 
 
 def _nav(slide):
-    """Back and next arrow buttons at the bottom right: [(ring, arrow)] — both carry the link."""
+    """Back and next arrow buttons at the bottom right, left of the corner logo: [(ring, arrow)] — both carry the link."""
     buttons = []
     for k, (name, label) in enumerate([("arrow-left", "Previous slide"), ("arrow-right", "Next slide")]):
-        x = 1700 + k * 96
+        x = 1510 + k * 96
         ring = slide.shapes.add_shape(MSO_SHAPE.OVAL, e(x), e(992), e(72), e(72))
         _fill(ring, El("ellipse", fill="111a2e", stroke=col("line"), sw=2))
         ring.shadow.inherit = False

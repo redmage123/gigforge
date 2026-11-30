@@ -21,6 +21,7 @@ import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } fr
 import deck from './paris-deck.json'
 import qrUrl from './qr-live.svg'
 import photoUrl from './michael-strachan.jpg'
+import logoUrl from './bacswn-logo-white.png'
 import { BAHAMAS_PATH } from './bahamas-outline'
 import {
   ArrowLeft, ArrowRight, Ban, CirclePlay, Download, ExternalLink, Hourglass, CloudLightning, CopyX, Database, FileCheck2, FileSignature, FileX, Globe, Landmark, Lightbulb,
@@ -258,6 +259,7 @@ function IntroSlide({ slide, step }) {
           <div className="tag">{p.tagline}</div>
         </div>
       </div>
+      <img className="pd-logo big intro" src={logoUrl} alt="BACSWN: Bahamas Aviation Climate & Severe Weather Network" width="540" height="256" />
       <Column items={deck.agenda} x={1240} y0={320} y1={920} r={44} tone="agenda" w={440} size="sm" step={step} />
       <p className="pd-intro-event">{deck.event}</p>
     </>
@@ -295,6 +297,7 @@ function QuestionsSlide({ slide }) {
   return (
     <>
       <IslandsBackdrop faint />
+      <img className="pd-logo big q" src={logoUrl} alt="BACSWN: Bahamas Aviation Climate & Severe Weather Network" width="400" height="190" />
       <div className="pd-q-icon"><MessageCircleQuestion aria-hidden="true" strokeWidth={1.5}><title>Questions</title></MessageCircleQuestion></div>
       <h2 className="pd-q">{slide.headline}</h2>
       <p className="pd-q-who">{p.name} · {p.role}, {p.org}</p>
@@ -426,6 +429,8 @@ export default function PresentParis() {
         <div key={slide.id} className="pd-slide" role="group" aria-roledescription="slide"
           aria-label={`${index + 1} of ${deck.slides.length}: ${slide.headline}`}>
           <Slide slide={slide} step={step} onOpenDemo={openDemo} />
+          {/* the logo: large on the first and last slides (drawn by those slides), small in the corner of the others */}
+          {slide.kind !== 'intro' && slide.kind !== 'questions' && <img className="pd-logo corner" src={logoUrl} alt="BACSWN" width="150" height="71" />}
         </div>
         {!STATIC && <p className="sr-only" aria-live="polite">{`Slide ${index + 1} of ${deck.slides.length}: ${slide.headline}`}</p>}
         {!STATIC && started && (

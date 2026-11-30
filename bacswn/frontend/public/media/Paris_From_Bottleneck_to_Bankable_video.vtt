@@ -1,473 +1,473 @@
 WEBVTT
 
 1
-00:00:01.202 --> 00:00:07.311
+00:00:01.204 --> 00:00:07.313
 This is the talk given by Michael Strachan, Chief Operating Officer of
 
 2
-00:00:07.311 --> 00:00:12.536
+00:00:07.313 --> 00:00:12.538
 BACSWN, at the Global Carbon Markets Conference in Paris.
 
 3
-00:00:12.636 --> 00:00:17.802
+00:00:12.639 --> 00:00:17.805
 BACSWN, known as SkyWatch Bahamas, is a proposed weather, airspace and emergency
 
 4
-00:00:17.802 --> 00:00:22.702
+00:00:17.805 --> 00:00:22.705
 network for The Bahamas. It is a proposal: it has not been deployed yet.
 
 5
-00:00:22.802 --> 00:00:26.509
+00:00:22.805 --> 00:00:26.512
 A year ago in Barcelona, the question on the CORSIA panel was
 
 6
-00:00:26.509 --> 00:00:30.223
+00:00:26.512 --> 00:00:30.226
 what airlines need. Today, it is what governments can do.
 
 7
-00:00:30.323 --> 00:00:34.195
+00:00:30.326 --> 00:00:34.198
 The talk covers four things: how the system works for The Bahamas
 
 8
-00:00:34.195 --> 00:00:38.067
+00:00:34.198 --> 00:00:38.070
 today, the problems that stop it delivering, how SkyWatch Bahamas
 
 9
-00:00:38.067 --> 00:00:41.534
+00:00:38.070 --> 00:00:41.537
 would solve them, and a demonstration of the solution.
 
 10
-00:00:41.634 --> 00:00:43.016
+00:00:41.637 --> 00:00:43.019
 Then a short recap.
 
 11
-00:00:44.845 --> 00:00:46.828
+00:00:44.863 --> 00:00:46.846
 First, a word on blue carbon.
 
 12
-00:00:46.928 --> 00:00:50.758
+00:00:46.946 --> 00:00:50.776
 Blue carbon is the carbon that coastal ecosystems capture and
 
 13
-00:00:50.758 --> 00:00:54.273
+00:00:50.776 --> 00:00:54.291
 store: mangroves, salt marshes and seagrass meadows.
 
 14
-00:00:54.373 --> 00:00:58.146
+00:00:54.391 --> 00:00:58.164
 Seagrass captures carbon as it grows, and buries it in the sediment
 
 15
-00:00:58.146 --> 00:01:02.001
+00:00:58.164 --> 00:01:02.019
 beneath the meadow, where it can stay locked away for centuries.
 
 16
-00:01:02.101 --> 00:01:06.069
+00:01:02.120 --> 00:01:06.088
 Seagrass covers only a small part of the sea floor, yet it accounts for
 
 17
-00:01:06.069 --> 00:01:09.561
+00:01:06.088 --> 00:01:09.580
 about a tenth of the carbon buried in the ocean each year.
 
 18
-00:01:09.661 --> 00:01:14.315
+00:01:09.680 --> 00:01:14.334
 The Bahamas has the largest seagrass ecosystem known: between
 
 19
-00:01:14.315 --> 00:01:18.837
+00:01:14.334 --> 00:01:18.856
 66,000 and 92,000 square kilometres on the Bahama Banks.
 
 20
-00:01:18.937 --> 00:01:22.750
+00:01:18.956 --> 00:01:22.769
 When a meadow is damaged, its carbon can return to the atmosphere.
 
 21
-00:01:22.849 --> 00:01:27.788
+00:01:22.869 --> 00:01:27.808
 When it is protected, the carbon kept out of the air can be issued as credits: one
 
 22
-00:01:27.788 --> 00:01:32.254
+00:01:27.808 --> 00:01:32.274
 credit for each tonne of carbon dioxide. That is a blue carbon credit.
 
 23
-00:01:34.085 --> 00:01:35.819
+00:01:34.105 --> 00:01:35.839
 Start with what exists today.
 
 24
-00:01:35.919 --> 00:01:39.285
+00:01:35.939 --> 00:01:39.305
 First, the law: the Climate Change and Carbon Market
 
 25
-00:01:39.285 --> 00:01:43.297
+00:01:39.305 --> 00:01:43.317
 Initiatives Act of 2022 sets up a national emissions registry,
 
 26
-00:01:43.297 --> 00:01:47.172
+00:01:43.317 --> 00:01:47.192
 and puts credit trading under the Securities Commission.
 
 27
-00:01:47.272 --> 00:01:50.034
+00:01:47.292 --> 00:01:50.054
 Second, the registry itself: in September, the
 
 28
-00:01:50.034 --> 00:01:52.805
+00:01:50.054 --> 00:01:52.825
 Prime Minister said it was up and running.
 
 29
-00:01:52.893 --> 00:01:58.318
+00:01:52.926 --> 00:01:58.351
 Third, the carbon: the blue carbon programme, a 25-million-dollar first phase mapping
 
 30
-00:01:58.318 --> 00:02:03.164
+00:01:58.351 --> 00:02:03.197
 and sampling the country's seagrass, so The Bahamas knows what it holds.
 
 31
-00:02:03.264 --> 00:02:08.614
+00:02:03.297 --> 00:02:08.647
 And fourth, the buyers: airlines under CORSIA need between 200 and
 
 32
-00:02:08.614 --> 00:02:13.241
+00:02:08.647 --> 00:02:13.274
 250 million eligible units by the end of January 2028.
 
 33
-00:02:13.342 --> 00:02:16.167
+00:02:13.374 --> 00:02:16.199
 On paper, every piece is in place: the law, the
 
 34
-00:02:16.167 --> 00:02:18.581
+00:02:16.199 --> 00:02:18.613
 registry, the carbon and the demand.
 
 35
-00:02:20.408 --> 00:02:24.419
+00:02:20.461 --> 00:02:24.472
 But the pieces don't connect, and each break matches one of three themes.
 
 36
-00:02:24.520 --> 00:02:28.263
+00:02:24.572 --> 00:02:28.315
 One: the signature, which holds back CORSIA supply.
 
 37
-00:02:28.362 --> 00:02:32.280
+00:02:28.415 --> 00:02:32.333
 Before an airline can use a credit, the government must sign a letter
 
 38
-00:02:32.280 --> 00:02:35.824
+00:02:32.333 --> 00:02:35.877
 of authorisation and commit to a corresponding adjustment.
 
 39
-00:02:35.925 --> 00:02:39.290
+00:02:35.977 --> 00:02:39.342
 That is a promise the state must stand behind for years, and
 
 40
-00:02:39.290 --> 00:02:42.457
+00:02:39.342 --> 00:02:42.509
 without data of its own, the safe answer is to wait.
 
 41
-00:02:42.555 --> 00:02:47.247
+00:02:42.609 --> 00:02:47.301
 At the time of this video, The Bahamas has not yet authorised a single credit.
 
 42
-00:02:47.346 --> 00:02:50.233
+00:02:47.401 --> 00:02:50.288
 Two: trust, which is market integrity. When an
 
 43
-00:02:50.233 --> 00:02:52.930
+00:02:50.288 --> 00:02:52.985
 airline claims a credit, who checks it?
 
 44
-00:02:53.030 --> 00:02:55.979
+00:02:53.085 --> 00:02:56.034
 Serial numbers claimed twice, or units that were
 
 45
-00:02:55.979 --> 00:02:58.810
+00:02:56.034 --> 00:02:58.865
 never authorised: both pass a paper check.
 
 46
-00:02:58.912 --> 00:03:03.143
+00:02:58.966 --> 00:03:03.197
 Three: the weather, which decides Caribbean blue carbon investment.
 
 47
-00:03:03.243 --> 00:03:08.006
+00:03:03.297 --> 00:03:08.060
 Bahamian credits would be blue carbon, and blue carbon carries hurricane risk.
 
 48
-00:03:08.114 --> 00:03:12.932
+00:03:08.160 --> 00:03:12.978
 When Hurricane Dorian sat over Grand Bahama in 2019, Freeport's official weather
 
 49
-00:03:12.932 --> 00:03:17.277
+00:03:12.978 --> 00:03:17.323
 reports stopped for ten and a half days, exactly when they mattered.
 
 50
-00:03:17.376 --> 00:03:20.942
+00:03:17.423 --> 00:03:20.989
 If you can't measure the storm, investors can't price the risk.
 
 51
-00:03:21.042 --> 00:03:27.192
+00:03:21.089 --> 00:03:27.239
 The result: no Bahamian credits reach airlines, and worldwide only about 72 million
 
 52
-00:03:27.192 --> 00:03:32.777
+00:03:27.239 --> 00:03:32.824
 units are authorised, against the 200 to 250 million that airlines need.
 
 53
-00:03:34.605 --> 00:03:37.443
+00:03:34.664 --> 00:03:37.502
 The answer is to give the state its own evidence.
 
 54
-00:03:37.543 --> 00:03:41.552
+00:03:37.602 --> 00:03:41.611
 SkyWatch Bahamas would run a weather and airspace network over The
 
 55
-00:03:41.552 --> 00:03:45.135
+00:03:41.611 --> 00:03:45.194
 Bahamas, and turn its data into evidence the government can
 
 56
-00:03:45.135 --> 00:03:48.604
+00:03:45.194 --> 00:03:48.663
 use to sign, check and price credits, theme by theme.
 
 57
-00:03:48.704 --> 00:03:52.454
+00:03:48.763 --> 00:03:52.513
 One: authorise in minutes, to unlock CORSIA supply.
 
 58
-00:03:52.555 --> 00:03:56.380
+00:03:52.613 --> 00:03:56.438
 SkyWatch would read a letter of authorisation, fill in the record
 
 59
-00:03:56.380 --> 00:04:00.206
+00:03:56.438 --> 00:04:00.264
 and check it against the national registry, so the state can sign
 
 60
-00:04:00.206 --> 00:04:03.516
+00:04:00.264 --> 00:04:03.574
 knowing the numbers hold up. A person still decides.
 
 61
-00:04:03.607 --> 00:04:07.338
+00:04:03.675 --> 00:04:07.406
 Two: check every claim, to strengthen market integrity.
 
 62
-00:04:07.435 --> 00:04:12.127
+00:04:07.506 --> 00:04:12.198
 Each airline's report would be compared with the flights the network observes in
 
 63
-00:04:12.127 --> 00:04:16.307
+00:04:12.198 --> 00:04:16.378
 Bahamian airspace, and every unit with the registry and the letter.
 
 64
-00:04:16.407 --> 00:04:20.689
+00:04:16.478 --> 00:04:20.760
 Three: measure every storm, for Caribbean blue carbon investment.
 
 65
-00:04:20.789 --> 00:04:24.517
+00:04:20.860 --> 00:04:24.588
 A dense, hardened network of stations would keep measuring wind
 
 66
-00:04:24.517 --> 00:04:27.950
+00:04:24.588 --> 00:04:28.021
 and surge at each project site, right through a hurricane,
 
 67
-00:04:27.950 --> 00:04:31.159
+00:04:28.021 --> 00:04:31.230
 so investors see measured risk instead of guesses.
 
 68
-00:04:31.259 --> 00:04:34.721
+00:04:31.330 --> 00:04:34.792
 The result: bankable credits, with buffers sized to real
 
 69
-00:04:34.721 --> 00:04:38.123
+00:04:34.792 --> 00:04:38.194
 risk, that airlines can use and investors can fund.
 
 70
-00:04:39.985 --> 00:04:42.905
+00:04:40.028 --> 00:04:42.948
 Here is the CORSIA oversight register: a working
 
 71
-00:04:42.905 --> 00:04:45.284
+00:04:42.948 --> 00:04:45.327
 demonstration, with fictional data.
 
 72
-00:04:45.781 --> 00:04:48.754
+00:04:45.827 --> 00:04:48.800
 First, a letter of authorisation is dropped in.
 
 73
-00:04:50.781 --> 00:04:55.154
+00:04:50.827 --> 00:04:55.200
 SkyWatch reads the letter and checks it against the national registry:
 
 74
-00:04:55.154 --> 00:04:59.402
+00:04:55.200 --> 00:04:59.448
 CORSIA use, vintages, quantity and the corresponding adjustment.
 
 75
-00:05:03.681 --> 00:05:07.795
+00:05:03.727 --> 00:05:07.841
 The record is filled in, and anything unclear is listed for the reviewer.
 
 76
-00:05:09.481 --> 00:05:11.174
+00:05:09.527 --> 00:05:11.220
 A person still decides.
 
 77
-00:05:12.981 --> 00:05:14.897
+00:05:13.027 --> 00:05:14.943
 Now, a tour of the register.
 
 78
-00:05:15.348 --> 00:05:19.919
+00:05:15.436 --> 00:05:20.007
 The register at a glance: every airline The Bahamas oversees, for one CORSIA
 
 79
-00:05:19.919 --> 00:05:24.679
+00:05:20.007 --> 00:05:24.767
 period. What each one owes, what it has cancelled, and what is still short.
 
 80
-00:05:27.479 --> 00:05:31.922
+00:05:27.504 --> 00:05:31.947
 Airline by airline, verified emissions set the offsetting requirement.
 
 81
-00:05:31.922 --> 00:05:36.933
+00:05:31.947 --> 00:05:36.958
 Cancelled units and eligible fuel reduce it, and the rest is the shortfall.
 
 82
-00:05:39.666 --> 00:05:44.063
+00:05:39.726 --> 00:05:44.123
 Each verified emissions report is compared with the flights observed
 
 83
-00:05:44.063 --> 00:05:48.192
+00:05:44.123 --> 00:05:48.252
 in Bahamian airspace: in this demonstration, simulated ones.
 
 84
-00:05:50.965 --> 00:05:54.956
+00:05:50.980 --> 00:05:54.971
 Every cancelled unit is a claim, with its registry, serial numbers
 
 85
-00:05:54.956 --> 00:05:58.834
+00:05:54.971 --> 00:05:58.849
 and vintage, and a live check against the national registry.
 
 86
-00:06:01.569 --> 00:06:05.746
+00:06:01.595 --> 00:06:05.772
 Problems are flagged automatically: double claims, units never
 
 87
-00:06:05.746 --> 00:06:09.385
+00:06:05.772 --> 00:06:09.411
 authorised for CORSIA, missing adjustments and unusual
 
 88
-00:06:09.385 --> 00:06:13.206
+00:06:09.411 --> 00:06:13.232
 figures. SkyWatch can explain any finding on request.
 
 89
-00:06:15.973 --> 00:06:19.666
+00:06:15.995 --> 00:06:19.688
 Registry statements and letters of authorisation are checked
 
 90
-00:06:19.666 --> 00:06:22.993
+00:06:19.688 --> 00:06:23.015
 against every claim, so each unit is counted once.
 
 91
-00:06:25.748 --> 00:06:30.229
+00:06:25.747 --> 00:06:30.228
 And a person decides. Reviewers verify, reject or reopen each claim,
 
 92
-00:06:30.229 --> 00:06:34.895
+00:06:30.228 --> 00:06:34.894
 helped by a SkyWatch brief, and every decision is kept permanently.
 
 93
-00:06:37.647 --> 00:06:40.740
+00:06:37.612 --> 00:06:40.705
 Finally, the state exports its claim lists and its
 
 94
-00:06:40.740 --> 00:06:43.960
+00:06:40.705 --> 00:06:43.925
 report to the registry and to ICAO in one click.
 
 95
-00:06:44.061 --> 00:06:48.357
+00:06:44.025 --> 00:06:48.321
 That is independent verification a regulator could actually run.
 
 96
-00:06:51.745 --> 00:06:54.512
+00:06:51.688 --> 00:06:54.455
 The third theme is the weather: how much hurricane
 
 97
-00:06:54.512 --> 00:06:57.087
+00:06:54.455 --> 00:06:57.030
 risk a blue-carbon project really carries.
 
 98
-00:07:02.942 --> 00:07:06.714
+00:07:02.945 --> 00:07:06.717
 This is Hurricane Dorian: the real NOAA track, replayed hour
 
 99
-00:07:06.714 --> 00:07:10.234
+00:07:06.717 --> 00:07:10.237
 by hour over four illustrative blue-carbon projects.
 
 100
-00:07:13.277 --> 00:07:16.587
+00:07:13.280 --> 00:07:16.590
 Watch how long each site sits under hurricane-force
 
 101
-00:07:16.587 --> 00:07:19.692
+00:07:16.590 --> 00:07:19.695
 winds: some for 35 hours, others not at all.
 
 102
-00:07:22.737 --> 00:07:25.154
+00:07:22.739 --> 00:07:25.156
 Same storm, very different exposure.
 
 103
-00:07:28.197 --> 00:07:30.809
+00:07:28.199 --> 00:07:30.811
 A flat buffer treats every project alike.
 
 104
-00:07:33.852 --> 00:07:37.930
+00:07:33.855 --> 00:07:37.933
 Measured exposure sizes each buffer to its real risk: smaller for
 
 105
-00:07:37.930 --> 00:07:41.693
+00:07:37.933 --> 00:07:41.696
 well-sited projects, larger where the storms really hit.
 
 106
-00:07:46.024 --> 00:07:50.891
+00:07:45.983 --> 00:07:50.850
 To recap. The Bahamas has the law, the registry, the carbon and the buyers.
 
 107
-00:07:50.991 --> 00:07:53.853
+00:07:50.950 --> 00:07:53.812
 Three things stand in the way, one for each theme.
 
 108
-00:07:53.954 --> 00:07:56.363
+00:07:53.912 --> 00:07:56.320
 CORSIA supply: no letter today; with the
 
 109
-00:07:56.363 --> 00:07:59.021
+00:07:56.320 --> 00:07:58.979
 state's own data, authorised in minutes.
 
 110
-00:07:59.122 --> 00:08:02.532
+00:07:59.080 --> 00:08:02.490
 Market integrity: claims nobody checks; with SkyWatch,
 
 111
-00:08:02.532 --> 00:08:05.624
+00:08:02.490 --> 00:08:05.582
 every claim checked against what is observed.
 
 112
-00:08:05.727 --> 00:08:08.587
+00:08:05.682 --> 00:08:08.542
 Blue carbon investment: blind in storms; with
 
 113
-00:08:08.587 --> 00:08:11.252
+00:08:08.542 --> 00:08:11.207
 SkyWatch, measured risk at every site.
 
 114
-00:08:11.352 --> 00:08:15.494
+00:08:11.307 --> 00:08:15.449
 Together, that would turn Caribbean blue carbon from a bottleneck into
 
 115
-00:08:15.494 --> 00:08:19.413
+00:08:15.449 --> 00:08:19.368
 bankable credits that airlines can use and investors can fund.
 
 116
-00:08:21.253 --> 00:08:22.603
+00:08:21.207 --> 00:08:22.557
 Thank you for watching.
 
 117
-00:08:22.706 --> 00:08:26.238
+00:08:22.657 --> 00:08:26.189
 Scan the code on screen to open these slides and the live
 
 118
-00:08:26.238 --> 00:08:29.772
+00:08:26.189 --> 00:08:29.723
 demos on your phone, or download the slides as a PDF.
